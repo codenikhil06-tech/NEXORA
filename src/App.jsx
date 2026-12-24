@@ -13,6 +13,7 @@ import CtaBanner from "./components/CtaBanner";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BottomNav from "./components/BottomNav";
+import AdminPage from "./components/AdminPage";
 
 export default function App() {
   const [dark, setDark] = useState(() => {
@@ -23,6 +24,7 @@ export default function App() {
     }
   });
   const [selectedIndustry, setSelectedIndustry] = useState("");
+  const [showAdmin, setShowAdmin] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -52,22 +54,33 @@ export default function App() {
 
   return (
     <>
-      <Navbar dark={dark} onToggleDark={() => setDark((d) => !d)} />
-      <main>
-        <Hero />
-        <Stats />
-        <Problems />
-        <Transform />
-        <Services />
-        <TechStack />
-        <Industries onSelectIndustry={setSelectedIndustry} />
-        <Process />
-        <WhyChooseUs />
-        <CtaBanner />
-        <Contact selectedIndustry={selectedIndustry} />
-      </main>
-      <Footer />
-      <BottomNav />
+      <Navbar
+        dark={dark}
+        onToggleDark={() => setDark((d) => !d)}
+        onOpenAdmin={() => setShowAdmin(true)}
+        isAdmin={showAdmin}
+      />
+      {showAdmin ? (
+        <AdminPage onBack={() => setShowAdmin(false)} />
+      ) : (
+        <>
+          <main>
+            <Hero />
+            <Stats />
+            <Problems />
+            <Transform />
+            <Services />
+            <TechStack />
+            <Industries onSelectIndustry={setSelectedIndustry} />
+            <Process />
+            <WhyChooseUs />
+            <CtaBanner />
+            <Contact selectedIndustry={selectedIndustry} />
+          </main>
+          <Footer />
+          <BottomNav />
+        </>
+      )}
     </>
   );
 }

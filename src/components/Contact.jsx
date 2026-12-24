@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { CONTACT, INDUSTRIES, SERVICES } from "../data";
+import { supabase } from "../lib/supabase";
 
 const INITIAL_FORM = {
   name: "",
@@ -17,6 +18,8 @@ export default function Contact({ selectedIndustry }) {
   const [errors, setErrors] = useState({});
   const [submittedName, setSubmittedName] = useState("");
   const [waUrl, setWaUrl] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const okRef = useRef(null);
 
   useEffect(() => {
@@ -52,7 +55,7 @@ export default function Contact({ selectedIndustry }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const newErrors = {};
     Object.entries(form).forEach(([k, v]) => {
@@ -68,11 +71,34 @@ export default function Contact({ selectedIndustry }) {
       return;
     }
 
+    setSubmitting(true);
+    setSubmitError("");
+
+    if (supabase) {
+      const { error } = await supabase.from("enquiries").insert([
+        {
+          name: form.name.trim(),
+          business: form.business.trim(),
+          phone: form.phone.trim(),
+          email: form.email.trim(),
+          industry: form.industry,
+          service: form.service,
+          message: form.message.trim(),
+        },
+      ]);
+      if (error) {
+        setSubmitError(error.message || "Could not save enquiry. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+    }
+
     const text = Object.entries(form)
       .map(([k, v]) => `${k}: ${v}`)
       .join("\n");
     setWaUrl(`${waBase}?text=${encodeURIComponent(text)}`);
     setSubmittedName(form.name.trim());
+    setSubmitting(false);
     setTimeout(() => okRef.current?.focus(), 0);
   };
 
@@ -260,8 +286,18 @@ export default function Contact({ selectedIndustry }) {
                 </small>
               </label>
 
-              <button type="submit" className="btn p sm:col-span-2">
-                Request Free Consultation
+              {submitError && (
+                <p className="sm:col-span-2 text-[#b4213d] text-[0.86rem] font-semibold">
+                  {submitError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn p sm:col-span-2 disabled:opacity-60"
+              >
+                {submitting ? "Submitting..." : "Request Free Consultation"}
               </button>
             </form>
           ) : (
