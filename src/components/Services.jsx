@@ -32,7 +32,7 @@ export default function Services({ onEnquire }) {
             </ul>
           </div>
 
-          <div className="services-card plate" aria-live="polite">
+          <div className="services-card plate is-glass" aria-live="polite">
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}

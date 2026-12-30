@@ -94,12 +94,12 @@ export default function Benefits() {
   };
 
   return (
-    <section id="benefits" className="benefits on-dark" ref={ref} onPointerMove={onPointerMove} data-cover>
+    <section id="benefits" className="benefits" ref={ref} onPointerMove={onPointerMove} data-cover>
       <div className="wrap">
         <h2 data-split>What changes for your business</h2>
         <ul className="benefits-grid">
           {BENEFITS.map((b, i) => (
-            <li key={b.title} className="benefit">
+            <li key={b.title} className="benefit plate is-lift">
               <div className="benefit-art" aria-hidden="true">
                 {ART[i]}
               </div>

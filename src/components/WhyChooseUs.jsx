@@ -10,7 +10,7 @@ export default function WhyChooseUs() {
           <h2 data-split>Why businesses choose NEXORA</h2>
           <dl>
             {WHY_CHOOSE.map((w) => (
-              <div key={w.title} data-reveal>
+              <div key={w.title} className="why-card plate is-glass" data-reveal>
                 <dt>
                   <Icon name={w.icon} />
                   {w.title}

@@ -3,14 +3,10 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Problems from "./components/Problems";
 import Solutions from "./components/Solutions";
-import Benefits from "./components/Benefits";
 import Services from "./components/Services";
-import Automation from "./components/Automation";
 import Showcase from "./components/Showcase";
 import TechStack from "./components/TechStack";
-import Industries from "./components/Industries";
 import Process from "./components/Process";
 import WhyChooseUs from "./components/WhyChooseUs";
 import Contact from "./components/Contact";
@@ -30,8 +26,6 @@ function Site() {
   const root = useRef(null);
   // Fields to prefill in the enquiry form, set by "enquire" links site-wide.
   const [prefill, setPrefill] = useState(null);
-  // The product to show next, set by the links in the hero.
-  const [request, setRequest] = useState(null);
   useSmoothScroll();
   useScrollReveals(root);
 
@@ -45,16 +39,12 @@ function Site() {
   return (
     <div ref={root}>
       <main id="main">
-        <Hero onProduct={(index) => setRequest({ index })} />
+        <Hero />
         <About />
-        <Solutions request={request} onEnquire={setPrefill} />
-        <Problems />
-        <Benefits />
+        <Solutions onEnquire={setPrefill} />
         <Services onEnquire={setPrefill} />
-        <Automation />
         <Showcase onEnquire={setPrefill} />
         <TechStack />
-        <Industries onEnquire={setPrefill} />
         <Process />
         <WhyChooseUs />
         <Contact prefill={prefill} />
@@ -80,7 +70,9 @@ function Curtain() {
 export default function App() {
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem("nexora-mode") === "dark";
+      const saved = localStorage.getItem("nexora-mode");
+      if (saved) return saved === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
     } catch {
       return false;
     }
@@ -94,6 +86,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#070f21" : "#f5f8ff");
     stage.dark = dark;
     try {
       localStorage.setItem("nexora-mode", dark ? "dark" : "light");
@@ -104,6 +97,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("no-world", !world);
+    if (!world) window.dispatchEvent(new Event("nexora:no-world"));
   }, [world]);
 
   useEffect(() => {
@@ -122,6 +116,7 @@ export default function App() {
     };
   }, []);
 
+  const toggleDark = useCallback(() => setDark((d) => !d), []);
   const openAdmin = useCallback(() => setShowAdmin(true), []);
   const closeAdmin = useCallback(() => {
     if (window.location.hash) window.history.replaceState(null, "", window.location.pathname);
@@ -144,19 +139,13 @@ export default function App() {
           </WorldBoundary>
         )}
       </div>
-      <Navbar
-        dark={dark}
-        onToggleDark={() => setDark((d) => !d)}
-        onOpenAdmin={openAdmin}
-        onCloseAdmin={closeAdmin}
-        isAdmin={showAdmin}
-      />
+      {!showAdmin && <Navbar dark={dark} onToggleDark={toggleDark} onOpenAdmin={openAdmin} />}
       <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
         {showAdmin ? (
           <motion.div key="admin" className="page is-admin" data-cover>
             <Curtain />
             <Suspense fallback={<div className="min-h-screen" />}>
-              <AdminPage onBack={closeAdmin} />
+              <AdminPage onBack={closeAdmin} dark={dark} onToggleDark={toggleDark} />
             </Suspense>
           </motion.div>
         ) : (

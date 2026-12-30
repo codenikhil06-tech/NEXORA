@@ -4,7 +4,9 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { PROJECTS } from "../../projects";
+import { useDark } from "../../lib/theme";
 import { standBack } from "../rig";
+import { screenTexture } from "../screens";
 import { stage } from "../stage";
 import { world } from "../uniforms";
 
@@ -31,7 +33,8 @@ const FRAG = /* glsl */ `
     vec2 h = vec2(uRatio, 1.0) * 0.5;
     vec2 q = abs((vUv - 0.5) * vec2(uRatio, 1.0)) - h + 0.045;
     float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.045;
-    
+    // A fine polished edge, so a light screen stands off a light page.
+    col = mix(col, vec3(0.42, 0.62, 0.98), smoothstep(-0.006, -0.0035, d) * 0.75);
     gl_FragColor = vec4(col, smoothstep(0.0, -0.0025, d));
     #include <colorspace_fragment>
   }
@@ -39,19 +42,24 @@ const FRAG = /* glsl */ `
 
 export default function Gallery() {
   const ref = useRef(null);
-  const textures = useTexture(PROJECTS.map((p) => p.image));
+  const dark = useDark();
+  const images = useTexture(PROJECTS.map((p) => p.image));
+  const textures = useMemo(
+    () => PROJECTS.map((p, i) => (p.screen ? screenTexture(p.screen, dark) : images[i])),
+    [images, dark],
+  );
   const size = useThree((s) => s.size);
   const narrow = size.width < size.height;
-  const ratio = narrow ? 1.35 : 1.5;
+  const ratio = narrow ? 1.35 : 1.6;
 
   const material = useMemo(() => {
-    textures.forEach((t) => {
+    images.forEach((t) => {
       t.colorSpace = THREE.SRGBColorSpace;
     });
     return new THREE.ShaderMaterial({
       uniforms: {
-        uA: { value: textures[0] },
-        uB: { value: textures[1] },
+        uA: { value: null },
+        uB: { value: null },
         uMix: { value: 0 },
         uRatio: { value: 2 },
         uTime: world.uTime,
@@ -61,7 +69,7 @@ export default function Gallery() {
       fragmentShader: FRAG,
       transparent: true,
     });
-  }, [textures]);
+  }, [images]);
 
   useFrame(({ camera }) => {
     const at = (stage.progress.work ?? 0) * (PROJECTS.length - 1);

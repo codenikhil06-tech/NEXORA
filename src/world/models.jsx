@@ -4,11 +4,11 @@
  */
 import { RoundedBox } from "@react-three/drei";
 
-const PEARL = "#eef1f6";
-const BLUE = "#1f57d8";
-const STEEL = "#8ea3c9";
-const NAVY = "#13234f";
-const MINT = "#3aa981";
+const PEARL = "#f2f6ff";
+const BLUE = "#2563eb";
+const STEEL = "#7cb8f7";
+const NAVY = "#2c4a9a";
+const MINT = "#10b981";
 
 function Mat({ c, glow = 0 }) {
   return <meshPhysicalMaterial color={c} roughness={0.28} metalness={0.12} clearcoat={1} clearcoatRoughness={0.14} emissive={c} emissiveIntensity={glow || (c === PEARL ? 0.04 : 0.1)} />;
@@ -97,7 +97,7 @@ const Order = () => (
       <B key={i} s={[1.42, 1.86, 0.06]} c={i === 2 ? PEARL : i ? STEEL : BLUE} r={0.03} position={[(2 - i) * 0.15, (2 - i) * 0.09, i * 0.16]} />
     ))}
     {[0.55, 0.28, 0.01].map((y, i) => (
-      <B key={y} s={[[0.72, 0.98, 0.84][i], 0.09, 0.03]} c={i ? "#b4c1da" : BLUE} position={[[-0.18, -0.05, -0.12][i], y, 0.37]} />
+      <B key={y} s={[[0.72, 0.98, 0.84][i], 0.09, 0.03]} c={i ? "#bcd0f5" : BLUE} position={[[-0.18, -0.05, -0.12][i], y, 0.37]} />
     ))}
     <B s={[0.5, 0.24, 0.05]} c={MINT} glow={0.5} position={[0.32, -0.58, 0.38]} />
   </group>
@@ -174,7 +174,7 @@ const Chat = () => (
     </group>
     <B s={[1.2, 0.62, 0.28]} c={PEARL} r={0.14} position={[0.46, 0.42, 0.4]} />
     <B s={[0.7, 0.09, 0.04]} c={BLUE} position={[0.4, 0.5, 0.56]} />
-    <B s={[0.46, 0.09, 0.04]} c="#b4c1da" position={[0.28, 0.32, 0.56]} />
+    <B s={[0.46, 0.09, 0.04]} c="#bcd0f5" position={[0.28, 0.32, 0.56]} />
   </group>
 );
 const Mail = () => (

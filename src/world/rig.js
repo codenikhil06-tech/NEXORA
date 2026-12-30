@@ -9,20 +9,18 @@ import { clamp01 } from "./stage";
  * shift moves the subject on screen as a fraction of the viewport, so it can
  * sit beside the text on wide screens and above it on narrow ones (mshift).
  * mfar steps back further on narrow screens for wide subjects.
- * dark marks a section that is navy in the light theme too. Change tone only
- * across an opaque (data-cover) section, where the switch cannot be seen.
+ * The tone of the whole world follows the site theme.
  */
 export const KEYS = [
   {
     id: "home",
     at: [0, 0, 0],
-    a: { pos: [0, 1.75, 11.2], look: [0, 1.55, 0] },
-    b: { pos: [0, 1.9, 9.8], look: [0, 1.55, 0] },
-    shift: [0.215, 0],
-    mshift: [0, 0.22],
-    mfar: 1.2,
-    floor: 1,
-    dark: true,
+    a: { pos: [0, 8.9, 16.6], look: [0, 0.75, 0] },
+    b: { pos: [0, 7.8, 15.2], look: [0, 0.75, 0] },
+    shift: [0.19, -0.005],
+    mshift: [0, 0.245],
+    mfar: 1.3,
+    floor: 0.35,
   },
   {
     id: "solutions",
@@ -50,7 +48,8 @@ export const KEYS = [
     a: { pos: [0, 2.7, 10.2], look: [0, 0.75, 0] },
     b: { pos: [0, 2.7, 10.2], look: [0, 0.75, 0] },
     shift: [-0.24, 0.13],
-    mshift: [0, 0.27],
+    mshift: [0, 0.29],
+    mfar: 1.18,
     floor: 0.6,
   },
   {
@@ -78,7 +77,8 @@ export const KEYS = [
     a: { pos: [-1.6, 0.4, 10.8], look: [0, 0.1, 0] },
     b: { pos: [1.6, 0.4, 10.8], look: [0, 0.1, 0] },
     shift: [0.16, 0.06],
-    mshift: [0, 0.26],
+    mshift: [0, 0.27],
+    mfar: 1.2,
     floor: 0.5,
   },
 ];

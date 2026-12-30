@@ -5,7 +5,6 @@ import * as THREE from "three";
 import Atmosphere from "./Atmosphere";
 import { KEYS, isCovered, locate, standBack } from "./rig";
 import { clamp01, lerp, smooth, stage } from "./stage";
-import Dashboards from "./stations/Dashboards";
 import Ecosystem from "./stations/Ecosystem";
 import Emblem from "./stations/Emblem";
 import Gallery from "./stations/Gallery";
@@ -14,8 +13,8 @@ import Order from "./stations/Order";
 import Pedestal from "./stations/Pedestal";
 import { world } from "./uniforms";
 
-// Which scene stands at which stop.
-const STATIONS = { home: Hero, problem: Order, solutions: Dashboards, services: Pedestal, work: Gallery, tech: Ecosystem, why: Emblem };
+// Which scene stands at which stop. Products are shown on the page itself.
+const STATIONS = { home: Hero, problem: Order, services: Pedestal, work: Gallery, tech: Ecosystem, why: Emblem };
 
 const v = { a: new THREE.Vector3(), b: new THREE.Vector3(), look: new THREE.Vector3(), look2: new THREE.Vector3() };
 
@@ -105,9 +104,10 @@ function Rig({ groups, warmup, onReady, onSlow }) {
       size.width, size.height,
     );
 
-    // Tone changes at the midpoint, always behind an opaque section.
     if (!stage.still) world.uTime.value += dt;
-    world.uLight.value = stage.dark || (t < 0.5 ? A : B).dark ? 0 : 1;
+    // Cross-fade the backdrop when the theme changes.
+    const light = stage.dark ? 0 : 1;
+    world.uLight.value = stage.still || stage.warm ? light : THREE.MathUtils.damp(world.uLight.value, light, 9, dt);
     world.uAspect.value = aspect;
     world.uFloor.value = lerp(A.floor, B.floor, t);
     world.uFocus.value.copy(v.look);
@@ -198,7 +198,7 @@ export default function World({ onReady }) {
       <directionalLight position={[6, 9, 8]} intensity={2} color="#ffffff" />
       <directionalLight position={[-9, 3, -6]} intensity={1.2} color="#8fb0ff" />
       <Environment resolution={256} frames={1} environmentIntensity={0.85}>
-        <color attach="background" args={["#6d7a96"]} />
+        <color attach="background" args={["#8fa6d6"]} />
         <Lightformer intensity={3.4} position={[0, 7, 2]} rotation-x={Math.PI / 2} scale={[9, 5, 1]} color="#e8edff" />
         <Lightformer intensity={3.2} position={[-7, 1, 3]} rotation-y={Math.PI / 2.4} scale={[2, 8, 1]} color="#c9d8ff" />
         <Lightformer intensity={3} position={[7, 1, 1]} rotation-y={-Math.PI / 2.2} scale={[2, 8, 1]} color="#dfe7f7" />

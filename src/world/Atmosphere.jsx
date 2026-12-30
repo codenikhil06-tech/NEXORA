@@ -14,12 +14,12 @@ const SKY_FRAG = /* glsl */ `
     p.x *= uAspect;
     // One soft key light behind the product, nothing moving.
     float a = exp(-1.25 * length((p - vec2(0.75, 0.25)) * vec2(0.72, 1.0)));
-    vec3 navy = mix(srgb(8.0, 17.0, 41.0), srgb(30.0, 62.0, 138.0), a * 0.85);
-    vec3 paper = mix(srgb(226.0, 231.0, 239.0), srgb(249.0, 250.0, 251.0), smoothstep(0.05, 0.75, a + (1.0 - vUv.y) * 0.12));
+    vec3 navy = mix(srgb(6.0, 13.0, 30.0), srgb(24.0, 56.0, 128.0), a * 0.8);
+    vec3 paper = mix(srgb(238.0, 243.0, 255.0), srgb(255.0, 255.0, 255.0), smoothstep(0.0, 0.8, a));
     vec3 col = mix(navy, paper, uLight);
     vec2 g = abs(fract(p * 5.0) - 0.5);
     float line = smoothstep(0.4915, 0.5, max(g.x, g.y));
-    col = mix(col, mix(srgb(120.0, 150.0, 220.0), srgb(120.0, 136.0, 168.0), uLight), line * mix(0.1 * a + 0.015, 0.13, uLight));
+    col = mix(col, mix(srgb(120.0, 150.0, 220.0), srgb(120.0, 136.0, 168.0), uLight), line * mix(0.07 * a + 0.01, 0.035, uLight));
     col += (hash(gl_FragCoord.xy) - 0.5) * 0.004; // hides banding
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
@@ -58,9 +58,9 @@ const FLOOR_FRAG = /* glsl */ `
     float d = length(p - uFocus.xz);
     float fade = exp(-d * d * 0.008);
     // The soft shadow of whatever stands here, then a fine grid.
-    float shade = exp(-pow(length((p - uFocus.xz) * vec2(0.3, 0.75)), 2.0)) * mix(0.0, 0.3, uLight);
-    float grid = lines(p * 0.5, 1.2) * fade * mix(0.22, 0.3, uLight);
-    vec3 col = mix(vec3(0.24, 0.38, 0.8), vec3(0.2, 0.28, 0.45), uLight);
+    float shade = exp(-pow(length((p - uFocus.xz) * vec2(0.3, 0.75)), 2.0)) * mix(0.0, 0.2, uLight);
+    float grid = lines(p * 0.5, 1.2) * fade * mix(0.2, 0.16, uLight);
+    vec3 col = mix(vec3(0.24, 0.38, 0.8), vec3(0.12, 0.28, 0.72), uLight);
     gl_FragColor = vec4(col, max(shade, grid) * uFloor);
     #include <colorspace_fragment>
   }

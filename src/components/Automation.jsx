@@ -23,7 +23,7 @@ export default function Automation() {
   const { steps } = AUTOMATIONS[flow];
 
   return (
-    <section id="automation" className="automation on-dark" data-cover>
+    <section id="automation" className="automation" data-cover>
       <div className="wrap">
         <div className="automation-head">
           <h2 data-split>One action. Every department updated.</h2>
@@ -41,9 +41,9 @@ export default function Automation() {
           <svg viewBox="0 0 1200 420" aria-hidden="true">
             <defs>
               <linearGradient id="wire" x1="0" x2="1">
-                <stop offset="0" stopColor="#4d84f5" />
-                <stop offset="0.55" stopColor="#7ea6f7" />
-                <stop offset="1" stopColor="#a9c4fa" />
+                <stop offset="0" style={{ stopColor: "var(--royal)" }} />
+                <stop offset="0.55" style={{ stopColor: "var(--sky)" }} />
+                <stop offset="1" style={{ stopColor: "var(--violet)" }} />
               </linearGradient>
             </defs>
             <path d={PATH} className="circuit-track" />
@@ -59,7 +59,7 @@ export default function Automation() {
             ))}
             {!still && live &&
               [0].map((i) => (
-                <circle key={i} r="5" fill="#fff" className="circuit-spark">
+                <circle key={i} r="5" fill="var(--raise)" className="circuit-spark">
                   <animateMotion dur="5.4s" begin={`${i * 1.8}s`} repeatCount="indefinite" path={PATH} />
                 </circle>
               ))}

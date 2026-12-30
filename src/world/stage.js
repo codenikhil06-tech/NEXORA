@@ -7,7 +7,7 @@ export const stage = {
   /** True while every scene is drawn once, before the world is shown. */
   warm: true,
   still: false, // reduced motion
-  dark: true,
+  dark: false,
   pointer: { x: 0, y: 0 }, // -0.5..0.5
   progress: {}, // section id -> 0..1 through that section
   weight: {}, // section id -> 0..1 how much it is on screen

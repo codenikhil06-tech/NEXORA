@@ -147,7 +147,7 @@ export default function Contact({ prefill }) {
   };
 
   return (
-    <section id="contact" className="contact on-dark" data-cover>
+    <section id="contact" className="contact soft" data-cover>
       <div className="wrap contact-grid">
         <div className="contact-info">
           <h2 data-split>See it working for your business.</h2>
@@ -170,7 +170,7 @@ export default function Contact({ prefill }) {
           </div>
         </div>
 
-        <div className="contact-panel on-light">
+        <div className="contact-panel plate">
           <AnimatePresence mode="wait" initial={false}>
             {!sent ? (
               <motion.form

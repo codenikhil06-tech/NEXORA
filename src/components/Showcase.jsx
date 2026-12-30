@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import Button from "./ui/Button";
+import ScreenCanvas from "./ui/ScreenCanvas";
 import { PROJECTS } from "../projects";
 import { useSteps } from "../lib/useSteps";
 
@@ -13,7 +14,7 @@ export default function Showcase({ onEnquire }) {
     <section id="work" className="work tall" ref={ref} style={{ "--tall": 3.4 }}>
       <div className="stick">
         <div className="wrap work-inner">
-          <img className="flat" src={p.image} alt="" loading="lazy" />
+          {p.screen ? <ScreenCanvas id={p.screen} /> : <img className="flat" src={p.image} alt="" loading="lazy" />}
           <div className="work-body">
             <h2>Portfolio</h2>
             <div className="work-text" aria-live="polite">

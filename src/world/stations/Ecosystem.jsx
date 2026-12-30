@@ -41,7 +41,7 @@ export default function Ecosystem() {
         if (d >= LINK) continue;
         const a = 0.15 + (1 - d / LINK) * 0.85;
         pos.push(...POINTS[i], ...POINTS[j]);
-        col.push(0.42, 0.55, 0.85, a, 0.42, 0.55, 0.85, a);
+        col.push(0.3, 0.55, 0.98, a, 0.3, 0.55, 0.98, a);
       }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -60,9 +60,9 @@ export default function Ecosystem() {
     const dt = Math.min(delta, 0.05);
     const t = world.uTime.value;
     const s = stage.spin;
-    shell.current.color.set(stage.dark ? "#0f1f47" : "#ffffff");
-    tmp.dim.set(stage.dark ? "#4f6aa8" : "#a9b8d3");
-    tmp.hot.set(stage.dark ? "#ffffff" : "#1f57d8");
+    shell.current.color.set(stage.dark ? "#0b1733" : "#ffffff");
+    tmp.dim.set(stage.dark ? "#4a72c4" : "#a9c6f5");
+    tmp.hot.set(stage.dark ? "#7dd3fc" : "#2563eb");
     if (!s.dragging) {
       s.vx = damp(s.vx, stage.still ? 0 : 0.045, 1.6, dt);
       s.vy = damp(s.vy, 0, 2, dt);
@@ -129,7 +129,7 @@ export default function Ecosystem() {
       {[[2.75, 1.35, 0.3]].map(([r, x, y]) => (
         <mesh key={r} rotation={[x, y, 0]}>
           <torusGeometry args={[r, 0.01, 6, 160]} />
-          <meshBasicMaterial color="#7f9bd0" transparent opacity={0.6} toneMapped={false} />
+          <meshBasicMaterial color="#6fa8f7" transparent opacity={0.6} toneMapped={false} />
         </mesh>
       ))}
     </group>

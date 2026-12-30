@@ -4,8 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Custom Business Software &amp; Automation Services | NEXORA</title>
-    <meta name="theme-color" content="#0b1734" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f5f8ff" />
     <meta name="description" content="Custom ERP, CRM, HR, payroll, inventory, sales, task and transport software that replaces paperwork with automated workflows and real-time reports." />
+    <script>
+      // Apply the saved theme before the first paint, so it never flashes.
+      try {
+        const mode = localStorage.getItem("nexora-mode");
+        const dark = mode ? mode === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

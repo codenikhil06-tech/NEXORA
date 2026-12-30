@@ -28,7 +28,7 @@ const MENU = [
 ];
 const IDS = LINKS.map((l) => l.id);
 
-export default function Navbar({ dark, onToggleDark, onOpenAdmin, onCloseAdmin, isAdmin = false }) {
+export default function Navbar({ dark, onToggleDark, onOpenAdmin }) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(null);
   const active = useActiveSection(IDS);
@@ -56,82 +56,57 @@ export default function Navbar({ dark, onToggleDark, onOpenAdmin, onCloseAdmin, 
 
   return (
     <>
-      <header className={`header ${open ? "is-open" : ""}`}>
-        <div className="header-row">
-          <a
-            href="#home"
-            className="brand"
-            aria-label="NEXORA, home"
-            onClick={(e) => {
-              setOpen(false);
-              if (isAdmin) {
-                e.preventDefault();
-                onCloseAdmin();
-              }
-            }}
-          >
-            <img src={LOGO_MARK} alt="" width="120" height="105" />
+      <header className="header">
+        <div className="header-bar">
+          <a href="#home" className="brand" aria-label="NEXORA, home" onClick={() => setOpen(false)}>
+            <img src={LOGO_MARK} alt="" width="38" height="38" />
             <span>{CONTACT.brand}</span>
           </a>
 
-          {!isAdmin && (
-            <nav className="header-nav" aria-label="Main" onPointerLeave={() => setHovered(null)}>
-              {LINKS.map((l) => (
-                <a
-                  key={l.id}
-                  href={`#${l.id}`}
-                  aria-current={active === l.id ? "true" : undefined}
-                  onPointerEnter={() => setHovered(l.id)}
-                >
-                  <span>{l.label}</span>
-                  {marker === l.id && (
-                    <motion.i layoutId="nav-marker" transition={{ duration: 0.4, ease: EASE }} />
-                  )}
-                </a>
-              ))}
-            </nav>
-          )}
+          <nav className="header-nav" aria-label="Main" onPointerLeave={() => setHovered(null)}>
+            {LINKS.map((l) => (
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                aria-current={active === l.id ? "true" : undefined}
+                onPointerEnter={() => setHovered(l.id)}
+              >
+                {marker === l.id && (
+                  <motion.i layoutId="nav-marker" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                )}
+                <span>{l.label}</span>
+              </a>
+            ))}
+          </nav>
 
           <div className="header-tools">
-            {!isAdmin && (
-              <button type="button" className="header-admin" onClick={onOpenAdmin}>
-                Admin Login
-              </button>
-            )}
-            <button
-              type="button"
-              className="icon-button"
-              onClick={onToggleDark}
-              aria-label="Dark mode"
-              aria-pressed={dark}
-            >
+            <button type="button" className="header-admin" onClick={onOpenAdmin}>
+              Admin Login
+            </button>
+            <button type="button" className="icon-button" onClick={onToggleDark} aria-label="Dark mode" aria-pressed={dark}>
               {dark ? <Sun /> : <Moon />}
             </button>
-            {!isAdmin && (
-              <>
-                <Button href="#contact" className="header-cta">
-                  Request a demo
-                </Button>
-                <button
-                  ref={toggle}
-                  type="button"
-                  className="icon-button menu-toggle"
-                  onClick={() => setOpen((o) => !o)}
-                  aria-label={open ? "Close menu" : "Open menu"}
-                  aria-expanded={open}
-                  aria-controls="site-menu"
-                >
-                  <i />
-                  <i />
-                </button>
-              </>
-            )}
+            <Button href="#contact" className="header-cta">
+              Request a demo
+            </Button>
+            <button
+              ref={toggle}
+              type="button"
+              className="icon-button menu-toggle"
+              onClick={() => setOpen((o) => !o)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="site-menu"
+            >
+              <i />
+              <i />
+            </button>
           </div>
         </div>
       </header>
 
       <AnimatePresence>
-        {open && !isAdmin && (
+        {open && (
           <motion.div
             id="site-menu"
             className="menu"

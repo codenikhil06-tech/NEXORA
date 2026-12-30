@@ -2,17 +2,17 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { useDark } from "../../lib/theme";
+import { Glass, Pool } from "../glass";
 import { SERVICE_MODELS } from "../models";
 import { stage } from "../stage";
 
 const { damp } = THREE.MathUtils;
-const LIGHT = ["#ffffff", "#e6ebf3", "#d3dbe8"];
-const DARK = ["#22386f", "#1a2c5b", "#132248"];
 
 export default function Pedestal() {
   const items = useRef([]);
   const turn = useRef(null);
-  const rings = useRef([]);
+  const dark = useDark();
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -27,28 +27,20 @@ export default function Pedestal() {
       g.rotation.y = (1 - s) * (on ? -0.9 : 0.6);
     });
     turn.current.rotation.y = damp(turn.current.rotation.y, -0.35 + stage.pointer.x * 0.5, 3, dt);
-    rings.current.forEach((r, i) => {
-      if (r) r.children[0].material.color.set((stage.dark ? DARK : LIGHT)[i]);
-    });
   });
 
   return (
     <group position-y={-0.35}>
+      <Pool size={9} opacity={0.4} position-y={-0.64} renderOrder={-4} />
       {[1.95, 2.25, 2.6].map((r, i) => (
-        <group
-          key={r}
-          ref={(el) => {
-            rings.current[i] = el;
-          }}
-          position-y={-0.12 - i * 0.24}
-        >
-          <mesh>
-            <cylinderGeometry args={[r, r, 0.16, 80]} />
-            <meshPhysicalMaterial metalness={0.1} roughness={0.35} clearcoat={0.6} />
+        <group key={r} position-y={-0.12 - i * 0.24}>
+          <mesh renderOrder={-i}>
+            <cylinderGeometry args={[r, r, 0.17, 80]} />
+            <Glass alpha={0.8} height={0.17} tone={i ? "clear" : "blue"} />
           </mesh>
-          <mesh rotation-x={Math.PI / 2} position-y={0.082}>
-            <torusGeometry args={[r - 0.02, 0.012, 8, 120]} />
-            <meshBasicMaterial color={i ? "#9fb0cf" : "#1f57d8"} toneMapped={false} />
+          <mesh rotation-x={Math.PI / 2} position-y={0.085} renderOrder={-i}>
+            <torusGeometry args={[r - 0.01, 0.014, 8, 120]} />
+            <meshBasicMaterial color={dark ? "#7db8ff" : "#ffffff"} toneMapped={false} />
           </mesh>
         </group>
       ))}

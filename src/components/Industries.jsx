@@ -27,7 +27,7 @@ export default function Industries({ onEnquire }) {
 
   const rows = [INDUSTRIES.slice(0, 3), INDUSTRIES.slice(3, 6), INDUSTRIES.slice(6)];
   return (
-    <section id="industries" className="industries on-dark" ref={ref} data-cover>
+    <section id="industries" className="industries" ref={ref} data-cover>
       <div className="wrap">
         <h2 data-split>Built for your industry.</h2>
       </div>

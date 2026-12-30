@@ -1,5 +1,5 @@
 import Icon from "./Icon";
-import { CONTACT, LOGO_FULL } from "../data";
+import { CONTACT, LOGO_MARK } from "../data";
 
 const COMPANY = [
   ["about", "About"],
@@ -17,13 +17,15 @@ const COMPANY = [
 export default function Footer() {
   const waHref = `https://wa.me/${CONTACT.whatsapp}`;
   return (
-    <footer data-cover className="footer on-dark">
+    <footer data-cover className="footer">
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
-            <a href="#home" aria-label="NEXORA, back to top">
-              <img src={LOGO_FULL} alt="NEXORA. Innovate beyond limits." width="440" height="296" loading="lazy" />
+            <a href="#home" className="brand" aria-label="NEXORA, back to top">
+              <img src={LOGO_MARK} alt="" width="38" height="38" loading="lazy" />
+              <span>{CONTACT.brand}</span>
             </a>
+            <p>Innovate beyond limits.</p>
           </div>
           <nav aria-label="Company">
             <h2>Company</h2>

@@ -1,0 +1,31 @@
+import { useEffect, useRef } from "react";
+import { useDark } from "../../lib/theme";
+import { canRunWorld } from "../../world/stage";
+import { paintScreen } from "../../world/paint";
+
+/** A product screen drawn in the page, for devices that cannot run the 3D. */
+export default function ScreenCanvas({ id }) {
+  const ref = useRef(null);
+  const dark = useDark();
+
+  useEffect(() => {
+    let live = true;
+    // The 3D world may also stop after loading, so draw whenever it is absent.
+    const draw = () => {
+      if (!live || (canRunWorld() && !document.documentElement.classList.contains("no-world"))) return;
+      const source = paintScreen(id, dark);
+      const canvas = ref.current;
+      canvas.width = source.width;
+      canvas.height = source.height;
+      canvas.getContext("2d").drawImage(source, 0, 0);
+    };
+    document.fonts.ready.then(draw);
+    window.addEventListener("nexora:no-world", draw);
+    return () => {
+      live = false;
+      window.removeEventListener("nexora:no-world", draw);
+    };
+  }, [id, dark]);
+
+  return <canvas ref={ref} className="flat" width="1280" height="800" aria-hidden="true" />;
+}
