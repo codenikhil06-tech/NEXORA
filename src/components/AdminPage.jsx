@@ -3,14 +3,19 @@ import {
   ArrowLeft,
   Building2,
   Calendar,
+  Eye,
+  EyeOff,
+  Lock,
   LogOut,
   Mail,
   MessageCircle,
   Phone,
   RefreshCw,
   Search,
+  User,
   Users,
 } from "lucide-react";
+import { LOGO_MARK } from "../data";
 import { supabase } from "../lib/supabase";
 
 export default function AdminPage({ onBack }) {
@@ -22,6 +27,7 @@ export default function AdminPage({ onBack }) {
   const [enquiries, setEnquiries] = useState([]);
   const [fetching, setFetching] = useState(false);
   const [search, setSearch] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const fetchEnquiries = async () => {
     if (!supabase) return;
@@ -92,60 +98,90 @@ export default function AdminPage({ onBack }) {
 
   if (!loggedInUser) {
     return (
-      <section className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center bg-bg">
-        <div className="w-full max-w-md bg-white dark:bg-[#0f1833] border border-line rounded-[24px] p-6 sm:p-8 shadow-[0_20px_50px_#14183a14]">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-blue mb-5 cursor-pointer bg-transparent border-0"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to Website
-          </button>
-
-          <h2 className="text-2xl font-bold text-ink mb-1">Admin Login</h2>
-          <p className="text-mut text-[0.88rem] mb-6">
-            Sign in to view submitted enquiries.
-          </p>
-
-          <form onSubmit={handleLogin} className="space-y-4">
-            <label className="block font-semibold text-[0.86rem] text-ink">
-              Username
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-                autoComplete="username"
-                className="w-full mt-1.5 px-3 py-2.5 border border-[#ccd0e6] dark:border-line rounded-[10px] text-[15px] bg-white dark:bg-[#17234a] text-ink"
-              />
-            </label>
-
-            <label className="block font-semibold text-[0.86rem] text-ink">
-              Password
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                autoComplete="current-password"
-                className="w-full mt-1.5 px-3 py-2.5 border border-[#ccd0e6] dark:border-line rounded-[10px] text-[15px] bg-white dark:bg-[#17234a] text-ink"
-              />
-            </label>
-
-            {error && (
-              <p className="text-[#b4213d] text-[0.85rem] font-semibold">
-                {error}
-              </p>
-            )}
-
+      <section className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center">
+        <div className="w-full max-w-[420px] bg-white dark:bg-[#101a3e] border border-line rounded-[10px] overflow-hidden ">
+          <div className="h-1.5 w-full" style={{ background: "var(--grad)" }} />
+          <div className="p-6 sm:p-8">
             <button
-              type="submit"
-              disabled={loading}
-              className="btn p w-full py-2.5 rounded-xl disabled:opacity-60"
+              type="button"
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-mut hover:text-blue mb-6 cursor-pointer bg-transparent border-0 transition-colors"
             >
-              {loading ? "Logging in..." : "Login"}
+              <ArrowLeft className="w-4 h-4" /> Back to Website
             </button>
-          </form>
+
+            <div className="flex items-center gap-3 mb-6">
+              <img
+                src={LOGO_MARK}
+                alt="NEXORA"
+                className="w-12 h-12 object-contain flex-none"
+              />
+              <div>
+                <h2 className="text-2xl font-medium text-ink leading-tight">
+                  Admin Login
+                </h2>
+                <p className="text-mut text-[0.84rem]">
+                  Sign in to view submitted enquiries
+                </p>
+              </div>
+            </div>
+
+            <form onSubmit={handleLogin} className="space-y-4">
+              <label className="block font-semibold text-[0.84rem] text-ink">
+                Username
+                <div className="relative mt-1.5">
+                  <User className="w-4 h-4 text-mut absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="Enter username"
+                    required
+                    autoComplete="username"
+                    className="w-full pl-10 pr-3.5 py-2.5 border border-[#ccd0e6] dark:border-line rounded-xl text-[15px] bg-[#fafbff] dark:bg-[#17234a] text-ink focus:bg-white dark:focus:bg-[#17234a] transition-colors"
+                  />
+                </div>
+              </label>
+
+              <label className="block font-semibold text-[0.84rem] text-ink">
+                Password
+                <div className="relative mt-1.5">
+                  <Lock className="w-4 h-4 text-mut absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter password"
+                    required
+                    autoComplete="current-password"
+                    className="w-full pl-10 pr-10 py-2.5 border border-[#ccd0e6] dark:border-line rounded-xl text-[15px] bg-[#fafbff] dark:bg-[#17234a] text-ink focus:bg-white dark:focus:bg-[#17234a] transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-mut hover:text-ink bg-transparent border-0 cursor-pointer p-0.5"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </label>
+
+              {error && (
+                <p className="text-[#b4213d] bg-[#fff0f3] dark:bg-[#2a1530] px-3 py-2 rounded-lg text-[0.83rem] font-semibold">
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn p w-full py-3 rounded-xl text-[0.92rem]  disabled:opacity-60 mt-2"
+              >
+                {loading ? "Logging in..." : "Sign In"}
+              </button>
+            </form>
+          </div>
         </div>
       </section>
     );
@@ -174,7 +210,7 @@ export default function AdminPage({ onBack }) {
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-medium text-ink tracking-tight">
               Enquiries Dashboard
             </h2>
             <p className="text-mut text-[0.88rem] mt-0.5">
@@ -203,7 +239,7 @@ export default function AdminPage({ onBack }) {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white dark:bg-[#0f1833] border border-line rounded-[18px] p-4 flex items-center gap-4 shadow-[0_8px_24px_#14183a08]">
+          <div className="bg-white dark:bg-[#101a3e] border border-line rounded-[10px] p-4 flex items-center gap-4 ">
             <span className="w-11 h-11 rounded-xl bg-tint text-blue grid place-items-center flex-none">
               <Users className="w-5 h-5" />
             </span>
@@ -211,11 +247,11 @@ export default function AdminPage({ onBack }) {
               <p className="text-[0.78rem] font-semibold uppercase tracking-wider text-mut">
                 Total Enquiries
               </p>
-              <p className="text-2xl font-extrabold text-ink">{enquiries.length}</p>
+              <p className="text-2xl font-medium text-ink">{enquiries.length}</p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#0f1833] border border-line rounded-[18px] p-4 flex items-center gap-4 shadow-[0_8px_24px_#14183a08]">
+          <div className="bg-white dark:bg-[#101a3e] border border-line rounded-[10px] p-4 flex items-center gap-4 ">
             <span className="w-11 h-11 rounded-xl bg-tint text-blue grid place-items-center flex-none">
               <Building2 className="w-5 h-5" />
             </span>
@@ -223,11 +259,11 @@ export default function AdminPage({ onBack }) {
               <p className="text-[0.78rem] font-semibold uppercase tracking-wider text-mut">
                 Industries
               </p>
-              <p className="text-2xl font-extrabold text-ink">{uniqueIndustries}</p>
+              <p className="text-2xl font-medium text-ink">{uniqueIndustries}</p>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#0f1833] border border-line rounded-[18px] p-4 flex items-center gap-4 shadow-[0_8px_24px_#14183a08]">
+          <div className="bg-white dark:bg-[#101a3e] border border-line rounded-[10px] p-4 flex items-center gap-4 ">
             <span className="w-11 h-11 rounded-xl bg-tint text-blue grid place-items-center flex-none">
               <Calendar className="w-5 h-5" />
             </span>
@@ -248,7 +284,7 @@ export default function AdminPage({ onBack }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, business, email, industry..."
-            className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#0f1833] border border-line rounded-xl text-[0.88rem] text-ink placeholder:text-mut"
+            className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#101a3e] border border-line rounded-xl text-[0.88rem] text-ink placeholder:text-mut"
           />
         </div>
 
@@ -259,7 +295,7 @@ export default function AdminPage({ onBack }) {
         )}
 
         {/* Table */}
-        <div className="bg-white dark:bg-[#0f1833] border border-line rounded-[20px] overflow-hidden shadow-[0_12px_36px_#14183a0d]">
+        <div className="bg-white dark:bg-[#101a3e] border border-line rounded-[10px] overflow-hidden ">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[0.85rem]">
               <thead>

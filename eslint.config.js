@@ -18,4 +18,10 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // React Three Fiber animates by mutating objects inside useFrame, outside
+    // React's render. The compiler's immutability rule does not model that.
+    files: ['src/world/**/*.jsx'],
+    rules: { 'react-hooks/immutability': 'off', 'react-refresh/only-export-components': 'off' },
+  },
 ])
