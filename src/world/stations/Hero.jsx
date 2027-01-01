@@ -23,6 +23,12 @@ const ICONS = {
   trade: "M12 17V7 M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8 M4 3a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v18l-2.7-1.4-2.6 1.4-2.7-1.4-2.7 1.4-2.6-1.4L4 21z",
   transport: "M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2 M15 18H9 M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14 M19 18a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M9 18a2 2 0 1 1-4 0a2 2 0 1 1 4 0",
   automation: "M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M7 11v4a2 2 0 0 0 2 2h4 M15 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z",
+  excel: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M3 9h18 M3 15h18 M9 9v12 M15 9v12",
+  sheets: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M3 9h18 M9 3v18",
+  database: "M21 5a9 3 0 1 1-18 0a9 3 0 1 1 18 0 M3 5v14a9 3 0 0 0 18 0V5 M3 12a9 3 0 0 0 18 0",
+  api: "M18 16l4-4-4-4 M6 8l-4 4 4 4 M14.5 4l-5 16",
+  software: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M14 4v4 M18 4v4 M2 8h20",
+  message: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
 };
 
 // at: where the module stands [x, z]. side: the face its name is on.
@@ -35,6 +41,16 @@ const MODULES = [
   { id: "erp", label: "ERP & Inventory", at: [4.35, 1.45], side: "left", dock: [1.95, 0.95] },
   { id: "automation", label: "Automation", at: [2.05, 3.65], side: "left", dock: [0.95, 1.95] },
 ];
+
+// The same six places, for the systems a business already uses.
+const SOURCES = [
+  ["excel", "Excel files"],
+  ["sheets", "Google Sheets"],
+  ["software", "Your software"],
+  ["database", "Databases"],
+  ["message", "WhatsApp"],
+  ["api", "APIs"],
+].map(([id, label], i) => ({ ...MODULES[i], id, label }));
 
 const textures = new Map();
 function picture(key, w, h, draw) {
@@ -113,12 +129,12 @@ function Module({ id, label, at, side }) {
   );
 }
 
-function Cables() {
+function Cables({ modules }) {
   const dark = useDark();
   const pulses = useRef([]);
   const curves = useMemo(
     () =>
-      MODULES.map(({ at, dock }) => {
+      modules.map(({ at, dock }) => {
         const [a, b] = [new THREE.Vector3(at[0], 0.12, at[1]), new THREE.Vector3(dock[0], 0.12, dock[1])];
         // Two straight runs with a rounded corner, like a cable laid on a floor.
         const run = (Math.abs(b.x - a.x) + Math.abs(b.z - a.z)) / 2;
@@ -130,7 +146,7 @@ function Cables() {
         path.add(new THREE.LineCurve3(q, b));
         return path;
       }),
-    [],
+    [modules],
   );
   const tubes = useMemo(() => curves.map((c) => new THREE.TubeGeometry(c, 60, 0.045, 8)), [curves]);
 
@@ -145,7 +161,7 @@ function Cables() {
   });
 
   return curves.map((_, i) => (
-    <group key={MODULES[i].id}>
+    <group key={modules[i].id}>
       <mesh geometry={tubes[i]} renderOrder={0}>
         <meshBasicMaterial color={dark ? "#2f7be0" : "#8fd3fb"} transparent opacity={0.85} depthWrite={false} toneMapped={false} />
       </mesh>
@@ -164,7 +180,7 @@ function Cables() {
 
 const CUBES = [[-0.62, -0.62, 3], [0.62, -0.62, 3.2], [-0.62, 0.62, 3.4], [0.62, 0.62, 3.8]];
 
-function Platform() {
+function Platform({ caption }) {
   const dark = useDark();
   return (
     <group>
@@ -175,7 +191,7 @@ function Platform() {
         <Slab w={3.75} h={0.72} r={0.42} alpha={0.74} order={2} position-y={0.36} rim={0.018} />
         <Slab w={3.3} h={0.1} r={0.32} tone="blue" alpha={0.92} order={2.4} position-y={1.1} />
         <Name text="NEXORA" side="left" reach={1.89} y={0.72} w={1.9} />
-        <Name text="One system" side="right" reach={1.89} y={0.72} w={1.7} />
+        <Name text={caption} side="right" reach={1.89} y={0.72} w={1.7} />
         {CUBES.map(([x, z, order], i) => (
           <Slab key={i} w={1.12} h={i === 3 ? 0.86 : 1.02} r={0.09} tone="cyan" alpha={0.42} order={order} position={[x, 1.22, z]} />
         ))}
@@ -208,7 +224,7 @@ function Display() {
   );
 }
 
-export default function Hero() {
+function Scene({ modules, caption }) {
   const group = useRef(null);
   useFrame((_, delta) => {
     const { x, y } = stage.pointer;
@@ -219,12 +235,19 @@ export default function Hero() {
   });
   return (
     <group ref={group} position-y={-0.98}>
-      <Cables />
-      {MODULES.map((m) => (
+      <Cables modules={modules} />
+      {modules.map((m) => (
         <Module key={m.id} {...m} />
       ))}
-      <Platform />
+      <Platform caption={caption} />
       <Display />
     </group>
   );
+}
+
+export default function Hero() {
+  return <Scene modules={MODULES} caption="One system" />;
+}
+export function Integration() {
+  return <Scene modules={SOURCES} caption="All your data" />;
 }

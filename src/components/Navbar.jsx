@@ -3,35 +3,25 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import Button from "./ui/Button";
 import { CONTACT, LOGO_MARK } from "../data";
-import { useActiveSection } from "../lib/hooks";
 import { EASE } from "../lib/motion";
+import { usePath } from "../lib/router";
 import { lockScroll } from "../lib/scroll";
+import { PAGES } from "../routes";
 
-const LINKS = [
-  { id: "solutions", label: "Solutions" },
-  { id: "services", label: "Services" },
-  { id: "work", label: "Portfolio" },
-  { id: "tech", label: "Tech Stack" },
-  { id: "industries", label: "Industries" },
-  { id: "why", label: "Why Choose Us" },
+const LINKS = Object.entries(PAGES).map(([path, page]) => ({ href: path, label: page.label }));
+// Sections worth a direct link, wherever they live.
+const SECTIONS = [
+  { href: "#about", label: "About" },
+  { href: "#work", label: "Portfolio" },
+  { href: "#why", label: "Why Choose Us" },
+  { href: "#process", label: "Process" },
+  { href: "#tech", label: "Tech Stack" },
 ];
-const MENU = [
-  { id: "about", label: "About" },
-  { id: "benefits", label: "Benefits" },
-  { id: "problem", label: "The problem" },
-  ...LINKS.slice(0, 2),
-  { id: "automation", label: "Automation" },
-  ...LINKS.slice(2, 5),
-  { id: "process", label: "Process" },
-  LINKS[5],
-  { id: "contact", label: "Contact" },
-];
-const IDS = LINKS.map((l) => l.id);
 
 export default function Navbar({ dark, onToggleDark, onOpenAdmin }) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(null);
-  const active = useActiveSection(IDS);
+  const active = usePath();
   const toggle = useRef(null);
   const marker = hovered ?? active;
 
@@ -58,7 +48,7 @@ export default function Navbar({ dark, onToggleDark, onOpenAdmin }) {
     <>
       <header className="header">
         <div className="header-bar">
-          <a href="#home" className="brand" aria-label="NEXORA, home" onClick={() => setOpen(false)}>
+          <a href="/" className="brand" aria-label="NEXORA, home" onClick={() => setOpen(false)}>
             <img src={LOGO_MARK} alt="" width="38" height="38" />
             <span>{CONTACT.brand}</span>
           </a>
@@ -66,12 +56,12 @@ export default function Navbar({ dark, onToggleDark, onOpenAdmin }) {
           <nav className="header-nav" aria-label="Main" onPointerLeave={() => setHovered(null)}>
             {LINKS.map((l) => (
               <a
-                key={l.id}
-                href={`#${l.id}`}
-                aria-current={active === l.id ? "true" : undefined}
-                onPointerEnter={() => setHovered(l.id)}
+                key={l.href}
+                href={l.href}
+                aria-current={active === l.href ? "page" : undefined}
+                onPointerEnter={() => setHovered(l.href)}
               >
-                {marker === l.id && (
+                {marker === l.href && (
                   <motion.i layoutId="nav-marker" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                 )}
                 <span>{l.label}</span>
@@ -86,7 +76,7 @@ export default function Navbar({ dark, onToggleDark, onOpenAdmin }) {
             <button type="button" className="icon-button" onClick={onToggleDark} aria-label="Dark mode" aria-pressed={dark}>
               {dark ? <Sun /> : <Moon />}
             </button>
-            <Button href="#contact" className="header-cta">
+            <Button href="/contact" className="header-cta">
               Request a demo
             </Button>
             <button
@@ -123,10 +113,12 @@ export default function Navbar({ dark, onToggleDark, onOpenAdmin }) {
               animate="on"
               variants={{ on: { transition: { staggerChildren: 0.03, delayChildren: 0.12 } } }}
             >
-              {MENU.map((l) => (
+              {[...LINKS, ...SECTIONS].map((l) => (
                 <motion.a
-                  key={l.id}
-                  href={`#${l.id}`}
+                  key={l.href}
+                  href={l.href}
+                  className={l.href[0] === "#" ? "is-minor" : undefined}
+                  aria-current={active === l.href ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   variants={{ off: { opacity: 0, y: 18 }, on: { opacity: 1, y: 0 } }}
                 >

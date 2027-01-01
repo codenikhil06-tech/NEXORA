@@ -58,7 +58,8 @@ export function useActiveSection(ids) {
  * Site-wide scroll reveals, declared in markup:
  *   data-split    heading lines rise out of a mask
  *   data-reveal   block fades up
- *   data-stagger  direct children fade up in sequence
+ *   data-stagger  direct children fade up in sequence; on phones, where the
+ *                 list is taller than the screen, each as it comes into view
  * Nothing is hidden in CSS, so content stays visible without motion or JS.
  */
 export function useScrollReveals(scope) {
@@ -92,7 +93,22 @@ export function useScrollReveals(scope) {
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
           });
         });
+        const narrow = window.matchMedia("(max-width: 959px)").matches;
         gsap.utils.toArray("[data-stagger]").forEach((el) => {
+          if (narrow) {
+            let column = 0;
+            [...el.children].forEach((child, i, all) => {
+              column = i && child.offsetTop === all[i - 1].offsetTop ? column + 1 : 0;
+              gsap.from(child, {
+                y: 24,
+                autoAlpha: 0,
+                duration: 0.8,
+                delay: column * 0.06,
+                scrollTrigger: { trigger: child, start: "top 92%", once: true },
+              });
+            });
+            return;
+          }
           gsap.from(el.children, {
             y: 24,
             autoAlpha: 0,
@@ -108,4 +124,26 @@ export function useScrollReveals(scope) {
     },
     { scope },
   );
+
+  useEffect(() => {
+    // Losing the 3D world shortens the page, which moves every trigger.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("nexora:no-world", refresh);
+    // So does choosing another tab on phones, where panels differ in height.
+    let height = document.body.offsetHeight;
+    let later;
+    const ro = new ResizeObserver(() => {
+      if (document.body.offsetHeight === height || !window.matchMedia("(max-width: 1023px)").matches) return;
+      height = document.body.offsetHeight;
+      clearTimeout(later);
+      // "true" waits for scrolling to stop, so a flick is never interrupted.
+      later = setTimeout(() => ScrollTrigger.refresh(true), 200);
+    });
+    ro.observe(document.body);
+    return () => {
+      window.removeEventListener("nexora:no-world", refresh);
+      ro.disconnect();
+      clearTimeout(later);
+    };
+  }, []);
 }

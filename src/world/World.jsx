@@ -3,18 +3,21 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import Atmosphere from "./Atmosphere";
+import { fit, needsFit } from "./fit";
 import { KEYS, isCovered, locate, standBack } from "./rig";
 import { clamp01, lerp, smooth, stage } from "./stage";
 import Ecosystem from "./stations/Ecosystem";
+import Dashboards from "./stations/Dashboards";
 import Emblem from "./stations/Emblem";
 import Gallery from "./stations/Gallery";
-import Hero from "./stations/Hero";
+import Hero, { Integration } from "./stations/Hero";
 import Order from "./stations/Order";
 import Pedestal from "./stations/Pedestal";
 import { world } from "./uniforms";
 
-// Which scene stands at which stop. Products are shown on the page itself.
-const STATIONS = { home: Hero, problem: Order, services: Pedestal, work: Gallery, tech: Ecosystem, why: Emblem };
+// Scenes by name. Each is built the first time a page that needs it opens.
+const STATIONS = { home: Hero, problem: Order, catalogue: Pedestal, work: Gallery, tech: Ecosystem, why: Emblem, services: Dashboards, integration: Integration };
+const needed = (sections) => KEYS.filter((k) => sections.includes(k.id)).map((k) => k.id);
 
 const v = { a: new THREE.Vector3(), b: new THREE.Vector3(), look: new THREE.Vector3(), look2: new THREE.Vector3() };
 
@@ -36,19 +39,22 @@ function Rig({ groups, warmup, onReady, onSlow }) {
   const { camera, size } = useThree();
   const eased = useRef({ x: 0, y: 0 });
   const pace = useRef({ n: 0, sum: 0 });
+  const placed = useRef({});
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    const vh = window.innerHeight;
+    // The canvas keeps its height while a phone's address bar comes and goes.
+    const vh = size.height;
     let { i, j, k, open } = locate(vh, stage.progress);
     if (stage.warm) {
       // Tour every stop, so the driver finishes each scene's shaders and
       // textures now and not when it first scrolls into view.
       const w = warmup.current;
-      i = j = Math.min(Math.floor(w.frame / WARM_FRAMES), KEYS.length - 1);
+      const stops = KEYS.map((_, n) => n).filter((n) => groups.current[KEYS[n].id]);
+      i = j = stops[Math.min(Math.floor(w.frame / WARM_FRAMES), stops.length - 1)] ?? 0;
       k = 0;
       w.frame++;
-      if (w.frame > KEYS.length * WARM_FRAMES) {
+      if (w.frame > stops.length * WARM_FRAMES) {
         stage.warm = false;
         onReady();
       }
@@ -67,6 +73,12 @@ function Rig({ groups, warmup, onReady, onSlow }) {
     const narrow = aspect < 0.95;
     const back = standBack(aspect);
     const far = (key) => back * (narrow ? (key.mfar ?? 1) : 1);
+    // Where text and scene share little room, one scene shows at a time, set
+    // into the page beside or above its text and scrolling along with it.
+    const on = k < 0.5 ? A : B;
+    const spot = needsFit(size.width, size.height) ? fit(on.id, size.width, size.height) : null;
+    stage.fit = spot;
+    const shown = i === j ? 1 : smooth(clamp01(k < 0.5 ? (0.5 - k) / 0.12 : (k - 0.5) / 0.2));
 
     KEYS.forEach((key, n) => {
       stage.weight[key.id] = n === i && n === j ? 1 : n === i ? 1 - t : n === j ? t : 0;
@@ -75,18 +87,28 @@ function Rig({ groups, warmup, onReady, onSlow }) {
       const g = groups.current[id];
       if (!g) continue;
       const w = stage.weight[id];
+      if (spot) {
+        const s = id === on.id && spot.zoom ? shown : 0;
+        g.visible = s > 0;
+        g.scale.setScalar(s || 1);
+        continue;
+      }
       // Across open space a scene dissolves before it is a speck in the distance.
       const s = open ? smooth(clamp01((w - 0.62) / 0.25)) : 1;
       g.visible = w > 0 && s > 0;
       g.scale.setScalar(s || 1);
     }
 
-    pose(A, stage.progress[A.id] ?? 0, far(A), v.a, v.look);
-    pose(B, stage.progress[B.id] ?? 0, far(B), v.b, v.look2);
-    const travel = i !== j && A.at[2] !== B.at[2] ? Math.sin(t * Math.PI) : 0;
-    camera.position.lerpVectors(v.a, v.b, t);
-    camera.position.y += travel * 0.8;
-    v.look.lerp(v.look2, t);
+    const travel = !spot && i !== j && A.at[2] !== B.at[2] ? Math.sin(t * Math.PI) : 0;
+    if (spot) {
+      pose(on, stage.progress[on.id] ?? 0, 1, camera.position, v.look);
+    } else {
+      pose(A, stage.progress[A.id] ?? 0, far(A), v.a, v.look);
+      pose(B, stage.progress[B.id] ?? 0, far(B), v.b, v.look2);
+      camera.position.lerpVectors(v.a, v.b, t);
+      camera.position.y += travel * 0.8;
+      v.look.lerp(v.look2, t);
+    }
 
     const e = eased.current;
     const goal = stage.still ? { x: 0, y: 0 } : stage.pointer;
@@ -96,13 +118,29 @@ function Rig({ groups, warmup, onReady, onSlow }) {
     camera.position.y -= e.y * 0.16;
     camera.lookAt(v.look);
     camera.fov = 36 + travel * 5;
-    const s = narrow ? "mshift" : "shift";
-    camera.setViewOffset(
-      size.width, size.height,
-      -lerp(A[s][0], B[s][0], t) * size.width,
-      lerp(A[s][1], B[s][1], t) * size.height,
-      size.width, size.height,
-    );
+    if (spot) {
+      // Crop the full view so the scene's box lands on its spot. A change of
+      // text glides there; another section or screen size starts in place.
+      const c = placed.current;
+      const where = `${on.id} ${size.width} ${size.height}`;
+      const zoom = spot.zoom || 1;
+      const ease = (from, to) => (c.where !== where || stage.still || stage.warm ? to : THREE.MathUtils.damp(from, to, 7, dt));
+      Object.assign(c, { zoom: ease(c.zoom, zoom), x: ease(c.x, spot.x), y: ease(c.y, spot.y), where });
+      camera.setViewOffset(
+        size.width, size.height,
+        size.width / 2 + spot.cx * size.height - c.x / c.zoom,
+        size.height / 2 - spot.cy * size.height - (c.y + spot.top) / c.zoom,
+        size.width / c.zoom, size.height / c.zoom,
+      );
+    } else {
+      const s = narrow ? "mshift" : "shift";
+      camera.setViewOffset(
+        size.width, size.height,
+        -lerp(A[s][0], B[s][0], t) * size.width,
+        lerp(A[s][1], B[s][1], t) * size.height,
+        size.width, size.height,
+      );
+    }
 
     if (!stage.still) world.uTime.value += dt;
     // Cross-fade the backdrop when the theme changes.
@@ -165,8 +203,11 @@ function Warmup({ onCompiled }) {
   return null;
 }
 
-export default function World({ onReady }) {
+export default function World({ sections, onReady }) {
   const groups = useRef({});
+  const [built, setBuilt] = useState(() => needed(sections));
+  const missing = needed(sections).filter((id) => !built.includes(id));
+  if (missing.length) setBuilt([...built, ...missing]);
   const warmup = useRef({ frame: 0 });
   // Nothing is drawn until the shaders are ready: drawing sooner would make
   // the driver build them one by one on the main thread.
@@ -206,7 +247,9 @@ export default function World({ onReady }) {
       </Environment>
 
       <Suspense fallback={null}>
-        {Object.entries(STATIONS).map(([id, Station]) => (
+        {built.map((id) => {
+          const Station = STATIONS[id];
+          return (
           <group
             key={id}
             position={KEYS.find((k) => k.id === id).at}
@@ -214,9 +257,12 @@ export default function World({ onReady }) {
               groups.current[id] = el;
             }}
           >
-            <Station />
+            <Suspense fallback={null}>
+              <Station />
+            </Suspense>
           </group>
-        ))}
+          );
+        })}
         <Warmup onCompiled={start} />
       </Suspense>
     </Canvas>

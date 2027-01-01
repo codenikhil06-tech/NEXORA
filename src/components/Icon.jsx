@@ -1,6 +1,7 @@
 import {
   Activity,
   AlertTriangle,
+  AppWindow,
   ArrowRight,
   ArrowUp,
   BookOpen,
@@ -10,6 +11,7 @@ import {
   CalendarClock,
   CheckCircle2,
   Clock,
+  CodeXml,
   Copy,
   Database,
   EyeOff,
@@ -39,12 +41,14 @@ import {
   Receipt,
   Rocket,
   Search,
+  Sheet,
   ShieldCheck,
   ShoppingCart,
   Shuffle,
   Sprout,
   Store,
   Sun,
+  Table2,
   Target,
   TrendingUp,
   Truck,
@@ -58,6 +62,10 @@ import {
 } from "lucide-react";
 
 const ICON_MAP = {
+  "app-window": AppWindow,
+  code: CodeXml,
+  sheet: Sheet,
+  table: Table2,
   "notebook-pen": NotebookPen,
   "chart-line": TrendingUp,
   "package-x": PackageX,

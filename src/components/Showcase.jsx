@@ -16,7 +16,7 @@ export default function Showcase({ onEnquire }) {
         <div className="wrap work-inner">
           {p.screen ? <ScreenCanvas id={p.screen} /> : <img className="flat" src={p.image} alt="" loading="lazy" />}
           <div className="work-body">
-            <h2>Portfolio</h2>
+            <h2>Dashboards for real work</h2>
             <div className="work-text" aria-live="polite">
               <motion.div key={p.title} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
                 <h3>{p.title}</h3>
@@ -32,7 +32,7 @@ export default function Showcase({ onEnquire }) {
                 </dl>
               </motion.div>
             </div>
-            <Button href="#contact" variant="outline" arrow onClick={() => onEnquire({ service: p.service })}>
+            <Button href="/contact" variant="outline" arrow onClick={() => onEnquire({ service: p.service })}>
               Request a similar system
             </Button>
             <div className="work-dots" role="group" aria-label="Choose a project">

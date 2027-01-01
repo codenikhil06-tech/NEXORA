@@ -94,9 +94,9 @@ export default function Benefits() {
   };
 
   return (
-    <section id="benefits" className="benefits" ref={ref} onPointerMove={onPointerMove} data-cover>
+    <section id="benefits" className="benefits soft" ref={ref} onPointerMove={onPointerMove} data-cover>
       <div className="wrap">
-        <h2 data-split>What changes for your business</h2>
+        <h2 data-split>What changes when it runs on one system</h2>
         <ul className="benefits-grid">
           {BENEFITS.map((b, i) => (
             <li key={b.title} className="benefit plate is-lift">

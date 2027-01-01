@@ -1,53 +1,56 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useInsertionEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Solutions from "./components/Solutions";
-import Services from "./components/Services";
-import Showcase from "./components/Showcase";
-import TechStack from "./components/TechStack";
-import Process from "./components/Process";
-import WhyChooseUs from "./components/WhyChooseUs";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BottomNav from "./components/BottomNav";
 import Cursor from "./components/ui/Cursor";
 import WorldBoundary from "./components/WorldBoundary";
 import { useScrollReveals } from "./lib/hooks";
-import { EASE, prefersReducedMotion } from "./lib/motion";
+import { EASE, ScrollTrigger, prefersReducedMotion } from "./lib/motion";
+import { redirectOldHash, usePath } from "./lib/router";
 import { scrollToId, useSmoothScroll } from "./lib/scroll";
-import { canRunWorld, stage } from "./world/stage";
+import { VIEWS } from "./pages";
+import { PAGES } from "./routes";
+import { useLiftInView, useTouchMotion } from "./lib/touch";
+import { canRunWorld, giveUpWorld, stage } from "./world/stage";
+
+redirectOldHash();
+let opened = false;
 
 const World = lazy(() => import("./world/World"));
 const AdminPage = lazy(() => import("./components/AdminPage"));
 
-function Site() {
+function Site({ path, prefill, onEnquire }) {
   const root = useRef(null);
-  // Fields to prefill in the enquiry form, set by "enquire" links site-wide.
-  const [prefill, setPrefill] = useState(null);
-  useSmoothScroll();
+  const main = useRef(null);
+  const View = VIEWS[path];
+  // Before any section sets up its reveals: at the previous page's scroll
+  // position, those below the fold would all play at once, unseen.
+  useInsertionEffect(() => {
+    if (!opened) return;
+    window.scrollTo(0, 0);
+    ScrollTrigger.update();
+  }, []);
+  useSmoothScroll(path);
   useScrollReveals(root);
+  useLiftInView(root);
 
   useEffect(() => {
+    document.title = PAGES[path].title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", PAGES[path].description);
+    // Later pages start at their top, and screen readers start there too.
+    if (opened) main.current.focus({ preventScroll: true });
+    opened = true;
     const id = window.location.hash.slice(1);
     if (!id) return;
-    const t = setTimeout(() => scrollToId(id, { immediate: true }), 60);
+    const t = setTimeout(() => scrollToId(id, { immediate: true }), 120);
     return () => clearTimeout(t);
-  }, []);
+  }, [path]);
 
   return (
     <div ref={root}>
-      <main id="main">
-        <Hero />
-        <About />
-        <Solutions onEnquire={setPrefill} />
-        <Services onEnquire={setPrefill} />
-        <Showcase onEnquire={setPrefill} />
-        <TechStack />
-        <Process />
-        <WhyChooseUs />
-        <Contact prefill={prefill} />
+      <main id="main" ref={main} tabIndex={-1}>
+        <View prefill={prefill} onEnquire={onEnquire} />
       </main>
       <Footer />
     </div>
@@ -70,19 +73,21 @@ function Curtain() {
 export default function App() {
   const [dark, setDark] = useState(() => {
     try {
-      const saved = localStorage.getItem("nexora-mode");
-      if (saved) return saved === "dark";
-      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return localStorage.getItem("nexora-mode") === "dark";
     } catch {
       return false;
     }
   });
+  const path = usePath();
+  // Fields to prefill in the enquiry form, set by "enquire" links site-wide.
+  const [prefill, setPrefill] = useState(null);
   const [showAdmin, setShowAdmin] = useState(false);
   const [world, setWorld] = useState(canRunWorld);
   // The page is usable at once; the 3D fades in when it is ready.
   const [ready, setReady] = useState(false);
   const [mount, setMount] = useState(false);
   const show = useCallback(() => setReady(true), []);
+  useTouchMotion();
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -103,7 +108,7 @@ export default function App() {
   useEffect(() => {
     stage.still = prefersReducedMotion();
     const move = (e) => {
-      if (e.pointerType === "touch") return;
+      if (e.pointerType === "touch") return; // see useTouchMotion
       stage.pointer.x = e.clientX / window.innerWidth - 0.5;
       stage.pointer.y = e.clientY / window.innerHeight - 0.5;
     };
@@ -131,10 +136,13 @@ export default function App() {
       <div className={`world ${ready ? "is-ready" : ""}`} aria-hidden="true">
         {world && mount && (
           <WorldBoundary
-            onFail={() => setWorld(false)}
+            onFail={() => {
+              giveUpWorld();
+              setWorld(false);
+            }}
           >
             <Suspense fallback={null}>
-              <World onReady={show} />
+              <World sections={PAGES[path].sections} onReady={show} />
             </Suspense>
           </WorldBoundary>
         )}
@@ -149,9 +157,9 @@ export default function App() {
             </Suspense>
           </motion.div>
         ) : (
-          <motion.div key="site" className="page">
+          <motion.div key={path} className="page">
             <Curtain />
-            <Site />
+            <Site path={path} prefill={prefill} onEnquire={setPrefill} />
           </motion.div>
         )}
       </AnimatePresence>

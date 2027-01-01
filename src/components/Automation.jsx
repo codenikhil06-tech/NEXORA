@@ -23,7 +23,7 @@ export default function Automation() {
   const { steps } = AUTOMATIONS[flow];
 
   return (
-    <section id="automation" className="automation" data-cover>
+    <section id="automation" className="automation soft" data-cover>
       <div className="wrap">
         <div className="automation-head">
           <h2 data-split>One action. Every department updated.</h2>

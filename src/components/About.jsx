@@ -44,15 +44,15 @@ export default function About() {
   return (
     <section
       id="about"
-      className="about relative py-20 lg:py-28 bg-transparent text-[#0f172a] dark:text-white overflow-hidden transition-colors duration-300"
+      className="about soft py-20 lg:py-28 text-[#0f172a] dark:text-white overflow-hidden transition-colors duration-300"
       ref={ref}
       data-cover
     >
       <div className="wrap relative z-10">
-        <div className="rounded-[28px] overflow-hidden border border-[#dbeafe] dark:border-[#1d346b] bg-gradient-to-br from-[#ffffff] via-[#f8fbff] to-[#eef4ff] dark:from-[#0d1a3d] dark:via-[#091330] dark:to-[#071029] shadow-[0_24px_60px_rgba(15,23,42,0.08)] dark:shadow-[0_24px_60px_rgba(2,8,23,0.55)] transition-colors duration-300">
+        <div className="plate rounded-[28px] overflow-hidden transition-colors duration-300">
           <div className="h-1.5 w-full bg-gradient-to-r from-[#2563eb] via-[#38bdf8] to-[#2563eb]" />
           <div className="p-7 sm:p-10 lg:p-12">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#eff6ff] dark:bg-[#132659] border border-[#bfdbfe] dark:border-[#254594] text-[#1d4ed8] dark:text-[#7dd3fc] text-[0.75rem] font-bold uppercase tracking-[0.12em] mb-5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tint border border-[#bfdbfe] dark:border-[#254594] text-[#1d4ed8] dark:text-[#7dd3fc] text-[0.75rem] font-bold uppercase tracking-[0.12em] mb-5">
               One Unified System
             </span>
 
@@ -71,7 +71,7 @@ export default function About() {
                 return (
                   <div
                     key={f.label}
-                    className="fact group relative flex items-center justify-between gap-4 rounded-2xl bg-white dark:bg-[#0b1636]/90 border border-[#dbeafe] dark:border-[#1c3268] p-6 shadow-[0_8px_24px_rgba(37,99,235,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3b82f6] hover:shadow-[0_18px_36px_rgba(37,99,235,0.16)]"
+                    className="fact plate group flex items-center justify-between gap-4 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3b82f6] hover:shadow-[0_18px_36px_rgba(37,99,235,0.16)]"
                   >
                     <div className="flex items-center gap-4">
                       <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#0ea5e9] text-white grid place-items-center flex-none shadow-[0_8px_20px_rgba(37,99,235,0.35)] group-hover:scale-105 transition-transform">
@@ -87,7 +87,7 @@ export default function About() {
                         </dt>
                       </div>
                     </div>
-                    <span className="text-[0.68rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#eff6ff] dark:bg-[#132659] text-[#2563eb] dark:text-[#7dd3fc] border border-[#bfdbfe] dark:border-[#254594]">
+                    <span className="text-[0.68rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-tint text-[#2563eb] dark:text-[#7dd3fc] border border-[#bfdbfe] dark:border-[#254594]">
                       {f.tag}
                     </span>
                   </div>

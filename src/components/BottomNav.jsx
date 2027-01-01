@@ -1,21 +1,20 @@
 import Icon from "./Icon";
-import { useActiveSection } from "../lib/hooks";
+import { usePath } from "../lib/router";
 
 const TABS = [
-  { id: "home", label: "Home", icon: "home" },
-  { id: "solutions", label: "Products", icon: "layout-dashboard" },
-  { id: "industries", label: "Industries", icon: "factory" },
-  { id: "contact", label: "Contact", icon: "phone" },
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/services", label: "Services", icon: "workflow" },
+  { href: "/integration", label: "Integration", icon: "plug" },
+  { href: "/contact", label: "Contact", icon: "phone" },
 ];
-const IDS = TABS.map((t) => t.id);
 
-/** Thumb-reach shortcuts on phones. Every other section is in the menu. */
+/** Thumb-reach page links on phones. */
 export default function BottomNav() {
-  const active = useActiveSection(IDS);
+  const active = usePath();
   return (
-    <nav className="bottom-nav" aria-label="Quick links">
+    <nav className="bottom-nav" aria-label="Pages">
       {TABS.map((t) => (
-        <a key={t.id} href={`#${t.id}`} aria-current={active === t.id ? "true" : undefined}>
+        <a key={t.href} href={t.href} aria-current={active === t.href ? "page" : undefined}>
           <Icon name={t.icon} />
           {t.label}
         </a>

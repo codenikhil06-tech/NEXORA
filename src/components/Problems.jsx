@@ -13,7 +13,7 @@ export default function Problems() {
       <div className="stick">
         <div className="wrap problem-inner">
           <h2>
-            From scattered records to one clear system.
+            Scattered papers and sheets, turned into one clear system.
           </h2>
           <div className="swap" aria-hidden="true">
             <AnimatePresence mode="popLayout" initial={false}>

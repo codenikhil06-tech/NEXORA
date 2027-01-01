@@ -187,5 +187,5 @@ const Mail = () => (
   </group>
 );
 
-/** In the same order as SERVICES in data.js. */
+/** Chosen by `model` of each service in data.js. */
 export const SERVICE_MODELS = [People, Tower, Network, Crates, Order, Billing, Check, Truck, Gears, Chat, Mail];

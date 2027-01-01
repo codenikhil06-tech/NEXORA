@@ -18,170 +18,294 @@ export const CONTACT = {
 };
 
 export const BENEFITS = [
-  { title: "Manage your business from one place", desc: "One system instead of many registers and spreadsheets." },
-  { title: "Reduce operational mistakes", desc: "No repeated entry, no mismatched records." },
-  { title: "Reduce manual work", desc: "Approvals, alerts and reports run themselves." },
-  { title: "Save time and improve productivity", desc: "Your team works. The system follows up." },
-  { title: "Track every operation in real time", desc: "Know who did what, and when." },
-  { title: "Get complete business visibility", desc: "Sales, stock, staff and money on one dashboard." },
+  { title: "All your business data in one place", desc: "Registers, sheets and apps feed one central system." },
+  { title: "Fewer costly mistakes", desc: "Enter it once. No retyping, no totals that disagree." },
+  { title: "Routine work runs itself", desc: "Approvals, reminders and reports go out without chasing." },
+  { title: "More done in the same day", desc: "Your team serves customers instead of copying data." },
+  { title: "Know who did what, and when", desc: "Every entry, change and approval has a name and a time." },
+  { title: "Decide from accurate numbers", desc: "Sales, stock, staff and money, live on one dashboard." },
 ];
 
 // Pairs with AFTER_ITEMS by position.
 export const BEFORE_ITEMS = [
-  "Paper registers",
-  "The same data, typed twice",
-  "Reports compiled by hand",
-  "Missed tasks",
-  "Stock that doesn't match",
+  "Paper registers in every department",
+  "The same data typed into three sheets",
+  "Reports compiled by hand at month-end",
+  "Apps that do not talk to each other",
+  "Stock that doesn't match the register",
 ];
 
 export const AFTER_ITEMS = [
-  "Digital records",
-  "Enter once, use everywhere",
-  "Instant reports",
-  "Every task tracked",
-  "Live stock",
+  "One digital record for everyone",
+  "Entered once, used everywhere",
+  "Reports ready whenever you ask",
+  "Every platform connected",
+  "Live stock you can trust",
 ];
 
-export const SERVICES = [
+// The solutions by name, each with the result an owner notices.
+export const OUTCOMES = [
+  { icon: "building-2", name: "ERP", result: "See orders, stock, dispatch and accounts together, without calling each department.", href: "/services#service-erp" },
+  { icon: "handshake", name: "CRM", result: "No enquiry is forgotten in a notebook or a personal phone.", href: "/services#service-crm" },
+  { icon: "users", name: "HR & Payroll", result: "Attendance becomes salary without a month-end spreadsheet.", href: "/services#service-hr" },
+  { icon: "boxes", name: "Inventory", result: "Know what is in stock before you promise it.", href: "/services#service-inventory" },
+  { icon: "shopping-cart", name: "Purchase", result: "Approve every order and compare every rate.", href: "/services#service-purchase" },
+  { icon: "receipt", name: "Sales", result: "Go from quotation to invoice without retyping.", href: "/services#service-sales" },
+  { icon: "truck", name: "Transport", result: "Trips, fuel and deliveries on one screen.", href: "/services#service-transport" },
+  { icon: "layers", name: "Custom Business Management Systems", result: "When no ready-made software fits, we build around the way you already work.", href: "/services#service-software" },
+];
+
+// Illustrative comparisons, shown on the page as sample data.
+export const GAPS = [
+  { name: "Goods sent but not billed", a: ["Dispatch sheet", "48"], b: ["Invoices", "45"], found: "3 not billed" },
+  { name: "Stock that went missing", a: ["Register", "860"], b: ["Counted", "842"], found: "18 units short" },
+  { name: "Paying more than last time", a: ["Last rate", "₹58"], b: ["This order", "₹62"], found: "₹4 a kg higher" },
+  { name: "Customers nobody called", a: ["Follow-ups due", "24"], b: ["Done", "19"], found: "5 waiting" },
+];
+
+// What businesses use today, and where that data ends up. Rows are samples.
+export const SOURCES = [
   {
-    icon: "users",
-    title: "HR & Payroll Management",
-    line: "From attendance to payslip, handled.",
-    features: [
-      "Employee records",
-      "Attendance management",
-      "Salary calculations",
-      "Deductions and payroll reports",
-      "Performance tracking",
-    ],
+    icon: "sheet",
+    name: "Excel files",
+    title: "Your Excel sheets become live records.",
+    how: ["Old sheets are cleaned and imported", "Duplicate and missing entries are flagged", "New entries go straight into the system", "Export to Excel whenever you need it"],
+    from: ["Stock_final_v7.xlsx", "Steel Rods 12mm, 1420", "steel rod 12 mm, 1380", "Copper Coil 4mm, blank"],
+    to: ["Inventory", "Steel Rods 12mm: 1,420 units", "1 duplicate merged", "1 quantity to confirm"],
   },
   {
-    icon: "building-2",
-    title: "ERP & Business Management",
-    line: "Every department, one source of truth.",
-    features: [
-      "Centralized operations",
-      "Multiple departments",
-      "Real-time reports",
-      "Role-based access",
-      "Workflow automation",
-    ],
+    icon: "table",
+    name: "Google Sheets",
+    title: "Shared sheets, without the overwritten cells.",
+    how: ["Connected through the Google Sheets API", "New rows arrive on a schedule", "Everyone sees only what their role allows", "Each change keeps a name and a time"],
+    from: ["Site enquiries sheet", "Row 212: new enquiry", "Row 213: new enquiry", "Row 214: phone missing"],
+    to: ["CRM", "2 leads assigned", "Follow-up set for today", "1 lead needs a phone number"],
   },
   {
-    icon: "handshake",
-    title: "CRM & Customer Management",
-    line: "No enquiry forgotten.",
-    features: [
-      "Lead and enquiry tracking",
-      "Follow-up reminders",
-      "Customer history",
-      "Quotation status",
-      "Party-wise outstanding",
-    ],
+    icon: "app-window",
+    name: "Existing software",
+    title: "Keep the software that already works.",
+    how: ["Connected by API, database or export file", "Accounts, billing and attendance data brought together", "Data can flow one way or both ways", "Replaced only if you decide to"],
+    from: ["Accounting software", "Payment received ₹1,80,000", "Party: Shree Traders", "Not visible to sales"],
+    to: ["Sales dashboard", "INV-2041 marked paid", "Outstanding updated", "Sales team informed"],
   },
   {
-    icon: "boxes",
-    title: "Inventory Management",
-    line: "Know your stock to the last unit.",
-    features: [
-      "Item and stock management",
-      "Purchases and sales",
-      "Purchase and sales returns",
-      "Stock tracking",
-      "Low-stock and dead-stock alerts",
-      "Party-wise inventory reports",
-    ],
+    icon: "database",
+    name: "Databases",
+    title: "Data locked in an old system, back in use.",
+    how: ["Read from common databases such as MySQL and PostgreSQL", "Fields are matched to the new system", "History is kept, not lost", "Totals are checked before you switch"],
+    from: ["Old billing database", "Customers table", "Invoices table", "No reports since the update"],
+    to: ["Reports", "Customer history restored", "Party-wise outstanding", "Year-on-year sales"],
   },
   {
-    icon: "shopping-cart",
-    title: "Purchase Management",
-    line: "Order right. Pay right.",
-    features: [
-      "Purchase orders",
-      "Vendor management",
-      "Purchase approvals",
-      "Purchase tracking",
-      "Outstanding management",
-    ],
-  },
-  {
-    icon: "receipt",
-    title: "Sales & Billing",
-    line: "Quote to invoice in minutes.",
-    features: [
-      "Quotations",
-      "Sales orders",
-      "Challans and invoices",
-      "Customer management",
-      "Sales reports",
-      "Sales workflow automation",
-    ],
-  },
-  {
-    icon: "list-checks",
-    title: "Checklist & Task Delegation",
-    line: "Work assigned. Work done.",
-    features: [
-      "Task assignment",
-      "Daily checklists",
-      "Employee accountability",
-      "Task approvals",
-      "Pending task reminders",
-      "Performance monitoring",
-    ],
-  },
-  {
-    icon: "truck",
-    title: "Transport & Logistics",
-    line: "Every vehicle, trip and expense.",
-    features: [
-      "Vehicle and driver management",
-      "Dispatch tracking",
-      "Transport expenses",
-      "Delivery status",
-      "Trip management",
-      "Transport reports",
-    ],
-  },
-  {
-    icon: "workflow",
-    title: "Custom Business Automation",
-    line: "Your rules, running themselves.",
-    features: [
-      "Custom dashboards",
-      "Business-specific workflows",
-      "API integrations",
-      "WhatsApp integrations",
-      "Automated notifications",
-      "Custom reports and modules",
-    ],
+    icon: "code",
+    name: "APIs",
+    title: "Other platforms, talking to yours.",
+    how: ["Payment gateways, websites and online portals", "Orders and payments arrive as they happen", "Failed transfers are retried and reported", "Access keys stay on the server"],
+    from: ["Website order", "Order received 10:42", "Payment confirmed", "Copied by hand at 5 pm"],
+    to: ["Orders", "Order created 10:42", "Stock reserved", "Dispatch informed"],
   },
   {
     icon: "message-circle",
-    title: "WhatsApp Integration",
-    line: "Updates where people read them.",
-    features: [
-      "Automatic order and invoice messages",
-      "Payment reminders",
-      "Task and follow-up alerts",
-      "Daily report sharing",
-      "Customer and vendor notifications",
+    name: "WhatsApp and email",
+    title: "Updates sent by the system, not from memory.",
+    how: ["Invoices and order updates sent automatically", "Payment reminders before the due date", "Daily summary for the owner", "Approvals from your phone"],
+    from: ["Messages typed one by one", "Send invoice to party", "Remind about payment", "Report to owner at 8 pm"],
+    to: ["Automated messages", "Invoice sent on dispatch", "Reminder 3 days before due", "Owner summary at 8 pm"],
+  },
+];
+
+export const CONNECT_STEPS = [
+  { title: "List", desc: "We note every file, register and app, and who uses it." },
+  { title: "Clean", desc: "Duplicates, blanks and mismatched names are found and fixed with you." },
+  { title: "Connect", desc: "Each source is linked, imported or replaced, one at a time." },
+  { title: "Check", desc: "Old and new totals are compared before anyone switches over." },
+];
+
+export const NEXT_STEPS = [
+  { title: "You explain", desc: "Tell us which registers, sheets and apps you use, and what goes wrong." },
+  { title: "We map it", desc: "We mark the repeated entry, the gaps and what can be automated." },
+  { title: "You see it", desc: "We show you a demo based on your own process, and you decide." },
+];
+
+/*
+ * Everything we offer, each service once. `id` is its link on the Services page
+ * and `model` picks the 3D object (see SERVICE_MODELS).
+ */
+export const SERVICE_GROUPS = [
+  {
+    name: "Business systems",
+    items: [
+      {
+        id: "service-erp",
+        icon: "building-2",
+        model: 1,
+        title: "ERP & Business Management",
+        line: "Every department, one source of truth.",
+        features: ["Live stock, orders and accounts", "Multiple departments", "Real-time reports", "Role-based access", "Workflow automation"],
+        before: "Each department keeps its own file.",
+        after: "One screen shows all of them.",
+      },
+      {
+        id: "service-hr",
+        icon: "users",
+        model: 0,
+        title: "HR & Payroll Management",
+        line: "From attendance to payslip, handled.",
+        features: ["Employee records", "Attendance and leave", "Salary calculations", "Deductions and payslips", "Payroll reports", "Performance tracking"],
+        before: "Month-end goes into salary sheets.",
+        after: "Attendance becomes salary by itself.",
+      },
+      {
+        id: "service-crm",
+        icon: "handshake",
+        model: 2,
+        title: "CRM & Customer Management",
+        line: "No enquiry forgotten.",
+        features: ["Lead and enquiry tracking", "Follow-up reminders", "Customer history", "Quotation status", "Party-wise outstanding"],
+        before: "Enquiries sit in notebooks and phones.",
+        after: "Every lead has an owner and a next call.",
+      },
+      {
+        id: "service-tasks",
+        icon: "list-checks",
+        model: 6,
+        title: "Checklist & Task Delegation",
+        line: "Work assigned. Work done.",
+        features: ["Task assignment", "Daily checklists", "Employee accountability", "Task approvals", "Pending task reminders", "Performance monitoring"],
+        before: "You ask three times if it is done.",
+        after: "You see what is done and what is late.",
+      },
     ],
   },
   {
-    icon: "mail",
-    title: "Email Integration",
-    line: "The right mail, on time.",
-    features: [
-      "Quotation and invoice emails",
-      "Purchase order emails to vendors",
-      "Scheduled report emails",
-      "Approval notifications",
-      "Payment and due reminders",
+    name: "Stock & sales",
+    items: [
+      {
+        id: "service-inventory",
+        icon: "boxes",
+        model: 3,
+        title: "Inventory Management",
+        line: "Know your stock to the last unit.",
+        features: ["Item and stock management", "Purchases and sales", "Purchase and sales returns", "Stock tracking", "Low-stock and dead-stock alerts", "Party-wise inventory reports"],
+        before: "The register and the godown disagree.",
+        after: "Live stock you can promise from.",
+      },
+      {
+        id: "service-purchase",
+        icon: "shopping-cart",
+        model: 4,
+        title: "Purchase Management",
+        line: "Order right. Pay right.",
+        features: ["Purchase orders", "Vendor management", "Purchase approvals", "Purchase tracking", "Outstanding management"],
+        before: "Orders go out on a phone call.",
+        after: "Every order is approved and on record.",
+      },
+      {
+        id: "service-sales",
+        icon: "receipt",
+        model: 5,
+        title: "Sales & Billing",
+        line: "Quote to invoice without retyping.",
+        features: ["Quotations", "Sales orders", "Challans and invoices", "Customer management", "Sales reports", "Sales workflow automation"],
+        before: "The same order is typed again and again.",
+        after: "A quotation turns into the invoice.",
+      },
+      {
+        id: "service-transport",
+        icon: "truck",
+        model: 7,
+        title: "Transport & Logistics",
+        line: "Every vehicle, trip and expense.",
+        features: ["Vehicles and drivers", "Dispatch tracking", "Fuel and trip expenses", "Delivery status", "Trip management", "Transport reports"],
+        before: "You call the driver to find the truck.",
+        after: "Trips and fuel are on one screen.",
+      },
+    ],
+  },
+  {
+    name: "Automation",
+    items: [
+      {
+        id: "service-automation",
+        icon: "workflow",
+        model: 8,
+        title: "Business Process Automation",
+        line: "Approvals, reminders and reports that move on their own.",
+        features: ["Approval flows", "Business-specific workflows", "Automated notifications", "Scheduled reports", "Low-stock triggers"],
+        before: "Work waits until somebody remembers.",
+        after: "The system reminds, approves and reports.",
+      },
+      {
+        id: "service-integration",
+        icon: "network",
+        model: 2,
+        title: "System Integration",
+        line: "Your sheets, software and apps sharing one set of data.",
+        features: ["Excel and Google Sheets", "Existing software", "Databases and APIs", "WhatsApp and email"],
+        before: "One order is typed in three places.",
+        after: "Entered once, every department has it.",
+      },
+      {
+        id: "service-whatsapp",
+        icon: "message-circle",
+        model: 9,
+        title: "WhatsApp Integration",
+        line: "Updates where people read them.",
+        features: ["Order and invoice messages", "Payment reminders", "Task and follow-up alerts", "Daily report sharing", "Customer and vendor notifications"],
+        before: "Updates are typed one by one.",
+        after: "Messages go out when work moves.",
+      },
+      {
+        id: "service-email",
+        icon: "mail",
+        model: 10,
+        title: "Email Integration",
+        line: "The right mail, on time.",
+        features: ["Quotation and invoice emails", "Purchase orders to vendors", "Scheduled report emails", "Approval notifications", "Payment and due reminders"],
+        before: "Someone has to remember to send it.",
+        after: "It is sent on time, with the file.",
+      },
+    ],
+  },
+  {
+    name: "Build & support",
+    items: [
+      {
+        id: "service-software",
+        icon: "layers",
+        model: 1,
+        title: "Custom Software Development",
+        line: "Software shaped to your process, so your team does not have to change how it works.",
+        features: ["Built around your workflow", "Role-based access", "Web and mobile screens", "Custom modules and reports"],
+        before: "Ready-made software fits half the job.",
+        after: "One system follows your whole process.",
+      },
+      {
+        id: "service-dashboards",
+        icon: "chart-column",
+        model: 5,
+        title: "Dashboard Development",
+        line: "The numbers you ask for every day, live on one screen.",
+        features: ["Sales, stock and cash", "Gaps and losses", "Department-wise view", "Works on your phone"],
+        before: "You call four people to know the day.",
+        after: "You open one dashboard and know.",
+      },
+      {
+        id: "service-support",
+        icon: "headphones",
+        model: 9,
+        title: "Ongoing Support",
+        line: "Help, fixes and new features after the system goes live.",
+        features: ["Staff training", "Fixes and updates", "New reports", "Changes as you grow"],
+        before: "The developer disappears after delivery.",
+        after: "The people who built it look after it.",
+      },
     ],
   },
 ];
+
+export const SERVICES = SERVICE_GROUPS.flatMap((g) => g.items);
 
 export const INDUSTRIES = [
   { name: "Manufacturing", desc: "Production, raw material and stock tracking", icon: "factory", color: "#0a66ff" },
@@ -205,7 +329,7 @@ export const PROCESS_STEPS = [
 
 export const WHY_CHOOSE = [
   { icon: "workflow", title: "Built for your workflow", desc: "No generic templates." },
-  { icon: "mouse-pointer-click", title: "Easy to use", desc: "Learned in minutes, not weeks." },
+  { icon: "mouse-pointer-click", title: "Easy to use", desc: "Clear screens your team can follow." },
   { icon: "shield-check", title: "Secure by role", desc: "People see only what they should." },
   { icon: "headphones", title: "Support that stays", desc: "Direct help after launch." },
 ];
@@ -266,7 +390,6 @@ export const SOLUTIONS = [
     label: "ERP & Inventory",
     name: "ERP & Inventory Management",
     title: "Manage your business from one place.",
-    features: ["Live stock levels", "Orders and dispatch", "Accounts and reports", "Role-based access"],
     useCase: "A manufacturer sees each order, its stock and its dispatch on one screen.",
     service: "ERP & Business Management",
   },
@@ -276,7 +399,6 @@ export const SOLUTIONS = [
     label: "HR & Payroll",
     name: "HR & Payroll Management",
     title: "Close payroll without spreadsheets.",
-    features: ["Attendance and leave", "Salary calculation", "Payslips and deductions", "Performance tracking"],
     useCase: "Attendance flows into salaries, and payslips go out by email.",
     service: "HR & Payroll Management",
   },
@@ -286,7 +408,6 @@ export const SOLUTIONS = [
     label: "CRM & Leads",
     name: "CRM & Lead Management",
     title: "Never lose a lead again.",
-    features: ["Lead tracking", "Follow-up reminders", "Quotation status", "Customer history"],
     useCase: "Your sales team starts each day with a list of who to call.",
     service: "CRM & Customer Management",
   },
@@ -296,7 +417,6 @@ export const SOLUTIONS = [
     label: "Purchase & Sales",
     name: "Purchase & Sales Management",
     title: "From quotation to payment, on record.",
-    features: ["Quotations and invoices", "Purchase orders", "Approvals", "Party-wise outstanding"],
     useCase: "Owners approve a purchase from anywhere and see who still owes money.",
     service: "Sales & Billing",
   },
@@ -306,7 +426,6 @@ export const SOLUTIONS = [
     label: "Transport",
     name: "Transport Management",
     title: "Know where every vehicle is.",
-    features: ["Trips and dispatch", "Vehicles and drivers", "Fuel and expenses", "Delivery status"],
     useCase: "Dispatch sees a late trip early enough to tell the customer.",
     service: "Transport & Logistics",
   },
@@ -316,9 +435,8 @@ export const SOLUTIONS = [
     label: "Automation",
     name: "Business Automation",
     title: "Let routine work run itself.",
-    features: ["Approval flows", "WhatsApp and email alerts", "Scheduled reports", "Low-stock triggers"],
     useCase: "A confirmed order reserves stock, creates the invoice and informs the customer.",
-    service: "Custom Business Automation",
+    service: "Business Process Automation",
   },
   {
     id: "custom",
@@ -326,9 +444,8 @@ export const SOLUTIONS = [
     label: "Custom Software",
     name: "Custom Software Development",
     title: "Software shaped to your process.",
-    features: ["Your workflow", "Your reports", "Connects to your tools", "Grows with you"],
     useCase: "Job cards, quality checks and machine status, set up the way your floor runs.",
-    service: "Custom Business Automation",
+    service: "Custom Software Development",
   },
 ];
 

@@ -27,16 +27,16 @@ export default function Industries({ onEnquire }) {
 
   const rows = [INDUSTRIES.slice(0, 3), INDUSTRIES.slice(3, 6), INDUSTRIES.slice(6)];
   return (
-    <section id="industries" className="industries" ref={ref} data-cover>
+    <section id="industries" className="industries soft" ref={ref} data-cover>
       <div className="wrap">
-        <h2 data-split>Built for your industry.</h2>
+        <h2 data-split>Your industry has its own paperwork. We know where to start.</h2>
       </div>
       <div className="industries-list">
         {rows.map((row, r) => (
           <ul key={r} className="industries-row">
             {row.map((ind) => (
               <li key={ind.name}>
-                <a href="#contact" onClick={() => onEnquire({ industry: ind.name })}>
+                <a href="/contact" onClick={() => onEnquire({ industry: ind.name })}>
                   <Icon name={ind.icon} />
                   <span>{ind.name}</span>
                 </a>

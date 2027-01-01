@@ -1,7 +1,8 @@
 import { clamp01 } from "./stage";
 
 /*
- * The camera path, in page order. Each entry ties a page section to a place
+ * The camera path. Within a page, entries follow the order of its sections;
+ * sections that are not on the current page are skipped. Each entry ties a page section to a place
  * in the world. While a section fills the screen the camera eases from `a` to
  * `b`; between sections it moves to the next place. Positions are relative to
  * `at`.
@@ -23,16 +24,6 @@ export const KEYS = [
     floor: 0.35,
   },
   {
-    id: "solutions",
-    at: [0, 0, -70],
-    a: { pos: [0, 1.7, 9.6], look: [0, 1.6, 0] },
-    b: { pos: [0, 1.7, 9.6], look: [0, 1.6, 0] },
-    shift: [0.18, -0.055],
-    mshift: [0, 0.2],
-    mfar: 1.28,
-    floor: 0.7,
-  },
-  {
     id: "problem",
     at: [0, 0, -140],
     a: { pos: [0, 1.5, 12.6], look: [0, 1.6, 0] },
@@ -43,16 +34,6 @@ export const KEYS = [
     floor: 0.7,
   },
   {
-    id: "services",
-    at: [0, 0, -210],
-    a: { pos: [0, 2.7, 10.2], look: [0, 0.75, 0] },
-    b: { pos: [0, 2.7, 10.2], look: [0, 0.75, 0] },
-    shift: [-0.24, 0.13],
-    mshift: [0, 0.29],
-    mfar: 1.18,
-    floor: 0.6,
-  },
-  {
     id: "work",
     at: [0, 0, -280],
     a: { pos: [0, 0, 8.4], look: [0, 0, 0] },
@@ -60,6 +41,36 @@ export const KEYS = [
     shift: [-0.155, -0.035],
     mshift: [0, 0.2],
     floor: 0,
+  },
+  {
+    id: "why",
+    at: [0, 0, -420],
+    a: { pos: [-1.6, 0.4, 10.8], look: [0, 0.1, 0] },
+    b: { pos: [1.6, 0.4, 10.8], look: [0, 0.1, 0] },
+    shift: [0.16, 0.06],
+    mshift: [0, 0.27],
+    mfar: 1.2,
+    floor: 0.5,
+  },
+  {
+    id: "services",
+    at: [0, 0, -70],
+    a: { pos: [0, 1.8, 11.6], look: [0, 1.55, 0] },
+    b: { pos: [0, 1.9, 10.6], look: [0, 1.55, 0] },
+    shift: [0.21, 0],
+    mshift: [0, 0.22],
+    mfar: 1.18,
+    floor: 0.6,
+  },
+  {
+    id: "catalogue",
+    at: [0, 0, -210],
+    a: { pos: [0, 2.7, 10.2], look: [0, 0.75, 0] },
+    b: { pos: [0, 2.7, 10.2], look: [0, 0.75, 0] },
+    shift: [-0.24, 0.13],
+    mshift: [0, 0.14],
+    mfar: 1.18,
+    floor: 0.6,
   },
   {
     id: "tech",
@@ -72,14 +83,14 @@ export const KEYS = [
     floor: 0,
   },
   {
-    id: "why",
-    at: [0, 0, -420],
-    a: { pos: [-1.6, 0.4, 10.8], look: [0, 0.1, 0] },
-    b: { pos: [1.6, 0.4, 10.8], look: [0, 0.1, 0] },
-    shift: [0.16, 0.06],
-    mshift: [0, 0.27],
-    mfar: 1.2,
-    floor: 0.5,
+    id: "integration",
+    at: [0, 0, -490],
+    a: { pos: [0, 8.9, 16.6], look: [0, 0.75, 0] },
+    b: { pos: [0, 7.8, 15.2], look: [0, 0.75, 0] },
+    shift: [0.19, -0.005],
+    mshift: [0, 0.245],
+    mfar: 1.3,
+    floor: 0.35,
   },
 ];
 

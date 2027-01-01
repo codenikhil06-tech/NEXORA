@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import {
   Boxes,
-  Check,
   Cog,
   LayoutDashboard,
   ShoppingCart,
@@ -10,8 +9,8 @@ import {
   Users,
 } from "lucide-react";
 import Button from "./ui/Button";
-import { SOLUTIONS } from "../data";
-import { gsap, useGSAP } from "../lib/motion";
+import { SERVICES, SOLUTIONS } from "../data";
+import { gsap, ScrollTrigger, useGSAP } from "../lib/motion";
 
 const PRODUCT_ICONS = {
   erp: Boxes,
@@ -90,7 +89,7 @@ const PREVIEWS = {
     },
     {
       title: "Follow-up Pipeline",
-      badge: "Zero Missed",
+      badge: "This Week",
       rows: [
         { k: "Quotation Sent", v: "14 Deals", s: "Active", ok: true },
         { k: "Negotiation", v: "6 Deals", s: "Hot", ok: true },
@@ -99,9 +98,9 @@ const PREVIEWS = {
     },
     {
       title: "Conversion Rate",
-      badge: "+28% Growth",
+      badge: "This Month",
       metric: "34.6%",
-      sub: "Faster response with instant alerts",
+      sub: "Enquiries that became orders",
       bars: [35, 48, 52, 67, 79, 92],
     },
   ],
@@ -171,7 +170,7 @@ const PREVIEWS = {
     },
     {
       title: "Email & Approvals",
-      badge: "Zero Manual",
+      badge: "By Rule",
       rows: [
         { k: "PO to Vendor", v: "PDF + Mail", s: "Sent", ok: true },
         { k: "Leave Request", v: "1-Click", s: "Approved", ok: true },
@@ -179,10 +178,10 @@ const PREVIEWS = {
       ],
     },
     {
-      title: "Hours Saved",
-      badge: "Per Week",
-      metric: "32 hrs",
-      sub: "Manual follow-ups replaced by workflows",
+      title: "Runs This Week",
+      badge: "Automatic",
+      metric: "214",
+      sub: "Messages, approvals and reports sent",
       bars: [40, 55, 68, 75, 89, 98],
     },
   ],
@@ -206,9 +205,9 @@ const PREVIEWS = {
       ],
     },
     {
-      title: "System Uptime",
-      badge: "Cloud Ready",
-      metric: "99.9%",
+      title: "Jobs Completed",
+      badge: "This Month",
+      metric: "148",
       sub: "Built for your exact business workflow",
       bars: [85, 88, 92, 95, 98, 99],
     },
@@ -294,6 +293,39 @@ export default function Solutions({ onEnquire }) {
         });
       });
 
+      // Phones and tablets: the same deck, with each card held by CSS once it has
+      // been read to its end while the next one slides over it.
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        const cards = cardsRef.current.filter(Boolean);
+        const hold = () => {
+          const foot = (document.querySelector(".bottom-nav")?.offsetHeight ?? 0) + 16;
+          const room = document.documentElement.clientHeight - foot;
+          cards.forEach((c) => c.style.setProperty("--hold", `${Math.min(84, room - c.offsetHeight)}px`));
+        };
+        hold();
+        ScrollTrigger.addEventListener("refreshInit", hold);
+        cards.slice(1).forEach((card, i) => {
+          gsap.to(cards[i], {
+            scale: 0.94,
+            opacity: 0.65,
+            y: -18,
+            ease: "power2.inOut",
+            scrollTrigger: { trigger: card, start: "top bottom", end: "top 84px", scrub: 0.6 },
+          });
+          // Two cards down it is fully covered; the faded one above it must not
+          // let it show through.
+          if (i) {
+            ScrollTrigger.create({
+              trigger: card,
+              start: "top bottom",
+              end: "max",
+              toggleClass: { targets: cards[i - 1], className: "is-under" },
+            });
+          }
+        });
+        return () => ScrollTrigger.removeEventListener("refreshInit", hold);
+      });
+
       return () => mm.revert();
     },
     { scope: containerRef }
@@ -305,7 +337,7 @@ export default function Solutions({ onEnquire }) {
         {SOLUTIONS.map((s, i) => {
           const Icon = PRODUCT_ICONS[s.id] || Boxes;
           return (
-            <div
+            <article
               key={s.id}
               ref={(el) => {
                 cardsRef.current[i] = el;
@@ -320,26 +352,24 @@ export default function Solutions({ onEnquire }) {
                   </span>
                   {s.name}
                 </div>
-                <h3>{s.title}</h3>
+                <h2>{s.title}</h2>
                 <p>{s.useCase}</p>
-                <ul>
-                  {s.features.map((f) => (
-                    <li key={f}>
-                      <Check aria-hidden="true" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Button href="#contact" arrow onClick={() => onEnquire({ service: s.service })}>
-                  Request a Demo
-                </Button>
+                <div className="actions">
+                  <Button href="/contact" arrow onClick={() => onEnquire({ service: s.service })}>
+                    Request a Demo
+                  </Button>
+                  <Button href={`#${SERVICES.find((x) => x.title === s.service).id}`} variant="outline">
+                    What&rsquo;s included
+                  </Button>
+                </div>
               </div>
               <div className="previews">
                 {(PREVIEWS[s.id] || PREVIEWS.erp).map((card) => (
                   <Preview key={card.title} card={card} />
                 ))}
+                <p className="previews-note">Screens show sample data.</p>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>

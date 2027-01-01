@@ -65,8 +65,8 @@ function Field({ field, value, error, onChange }) {
   );
 }
 
-export default function Contact({ prefill }) {
-  const [form, setForm] = useState(INITIAL_FORM);
+export default function Contact({ prefill, heading: Heading = "h1" }) {
+  const [form, setForm] = useState({ ...INITIAL_FORM, ...prefill });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(null); // { name, waUrl, saved }
   const [submitting, setSubmitting] = useState(false);
@@ -150,9 +150,9 @@ export default function Contact({ prefill }) {
     <section id="contact" className="contact soft" data-cover>
       <div className="wrap contact-grid">
         <div className="contact-info">
-          <h2 data-split>See it working for your business.</h2>
+          <Heading data-split>Tell us where the paperwork slows you down.</Heading>
           <p data-reveal>
-            Request a demo or a free consultation. Tell us what slows you down, and we’ll show you the system that fixes it.
+            Request a demo or a free consultation. We look at how your data moves today and show you what one system would change.
           </p>
           <div className="contact-links">
             <a href={waBase} target="_blank" rel="noopener noreferrer">

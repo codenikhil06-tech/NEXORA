@@ -74,6 +74,9 @@ export default function Ecosystem() {
     g.updateWorldMatrix(true, false);
     core.current.rotation.y = -s.y * 0.6;
     const onScreen = stage.weight.tech ?? 0;
+    // Labels are in the page: follow its scroll, and shrink with a small sphere.
+    const pageTop = stage.fit?.top ?? 0;
+    const fitted = stage.fit ? Math.min(1, Math.max(0.6, (stage.fit.zoom * size.height) / 400)) : 1;
 
     for (let i = 0; i < NODES; i++) {
       const owner = OWNER.get(i);
@@ -100,8 +103,8 @@ export default function Ecosystem() {
       }
       tmp.v.project(camera);
       const x = (tmp.v.x * 0.5 + 0.5) * size.width;
-      const y = (-tmp.v.y * 0.5 + 0.5) * size.height;
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-165%) scale(${(0.8 + front * 0.2).toFixed(3)})`;
+      const y = (-tmp.v.y * 0.5 + 0.5) * size.height - pageTop;
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-165%) scale(${(fitted * (0.8 + front * 0.2)).toFixed(3)})`;
       el.style.opacity = (front * (0.1 + w * 0.9)).toFixed(3);
     }
     dots.current.instanceMatrix.needsUpdate = true;

@@ -5,6 +5,7 @@ import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { PROJECTS } from "../../projects";
 import { useDark } from "../../lib/theme";
+import { FITTED_SCREEN } from "../fit";
 import { standBack } from "../rig";
 import { screenTexture } from "../screens";
 import { stage } from "../stage";
@@ -78,13 +79,15 @@ export default function Gallery() {
     u.uA.value = textures[i];
     u.uB.value = textures[i + 1];
     u.uMix.value = THREE.MathUtils.smoothstep(at - i, 0.25, 0.75);
-    u.uRatio.value = ratio;
     // Fill the frame while held; stand back and tilt while arriving.
     const inn = 1 - (stage.weight.work ?? 0);
     const visibleH = 2 * 8.4 * standBack(size.width / size.height) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const visibleW = visibleH * (size.width / size.height);
-    const w = Math.min(visibleW * (narrow ? 0.9 : 0.6), visibleH * 0.78 * ratio);
-    ref.current.scale.set(w, w / ratio, 1);
+    // Set into the page, the whole screen shows, uncropped.
+    const r = stage.fit ? FITTED_SCREEN.ratio : ratio;
+    const w = stage.fit ? FITTED_SCREEN.width : Math.min(visibleW * (narrow ? 0.9 : 0.6), visibleH * 0.78 * ratio);
+    u.uRatio.value = r;
+    ref.current.scale.set(w, w / r, 1);
     ref.current.rotation.set(-inn * 0.35, stage.pointer.x * 0.05, 0);
   });
 
